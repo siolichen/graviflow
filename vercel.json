@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/notes/:slug",
-      "destination": "/post.html"
+      "destination": "/post"
     }
   ]
 }
