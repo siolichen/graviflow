@@ -149,6 +149,31 @@
     .gf-ba-stage { grid-template-columns: 1fr; grid-template-areas: "tl" "b" "tr" "a"; }
     .gf-ba-r { margin-top: 12px; }
   }
+  @media (max-width: 759px) {
+    .gf-post .gf-ba { margin: 10px 0 34px; }
+    .gf-ba::before { content: '點圖片可全螢幕放大'; display: block; text-align: right; font-size: 12px; letter-spacing: .08em; color: #5A6B87; margin: 0 0 8px; }
+    .gf-ba-stage { display: grid; grid-template-columns: 1fr; grid-template-areas: "tl" "b" "tr" "a"; gap: 8px; overflow: visible; border: 0; background: none; }
+    .gf-post .gf-ba-stage img { border: 2px solid #1B3A6B; pointer-events: auto; cursor: zoom-in; }
+    .gf-post .gf-ba-stage .gf-ba-before { position: static; height: auto; clip-path: none; grid-area: b; }
+    .gf-ba-after { grid-area: a; }
+    .gf-ba-tag { position: static; justify-self: start; box-shadow: none; opacity: 1 !important; font-size: 12px; padding: 3px 10px; }
+    .gf-ba-l { grid-area: tl; } .gf-ba-r { grid-area: tr; margin-top: 14px; }
+    .gf-ba-line, .gf-ba input { display: none; }
+    .gf-post .gf-ba figcaption { padding: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gf-post .gf-ba-stage img { pointer-events: auto; cursor: zoom-in; } }
+  .gf-lb { position: fixed; inset: 0; z-index: 9999; background: #0E1C36; display: flex; flex-direction: column; color: #fff; font-family: 'Noto Serif TC', serif; touch-action: none; opacity: 0; transition: opacity .2s; }
+  .gf-lb.on { opacity: 1; }
+  .gf-lb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 8px 18px; }
+  .gf-lb-title { font-size: 14px; letter-spacing: .06em; line-height: 1.5; }
+  .gf-lb-x { all: unset; cursor: pointer; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 30px; line-height: 1; flex: none; }
+  .gf-lb-view { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .gf-lb-img { max-width: 100%; max-height: 100%; display: block; transform-origin: center center; will-change: transform; user-select: none; -webkit-user-drag: none; }
+  .gf-lb-bar { display: flex; justify-content: center; gap: 10px; padding: 12px 16px 6px; }
+  .gf-lb-bar button { all: unset; cursor: pointer; font-size: 14px; letter-spacing: .1em; padding: 9px 22px; border: 1.5px solid rgba(255,255,255,.55); color: #fff; }
+  .gf-lb-bar button.on[data-i="0"] { background: #fff; color: #1B3A6B; border-color: #fff; }
+  .gf-lb-bar button.on[data-i="1"] { background: #EC8A73; border-color: #EC8A73; }
+  .gf-lb-hint { text-align: center; font-size: 12px; letter-spacing: .08em; color: rgba(255,255,255,.6); margin: 4px 0 calc(14px + env(safe-area-inset-bottom)); }
   .gf-post-cta { margin-top: 48px; border-top: 2px solid #1B3A6B; padding-top: 34px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
   .gf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; letter-spacing: .08em; padding: 14px 30px; border: 2px solid #1B3A6B; transition: background .25s, color .25s, transform .25s, box-shadow .25s; }
   .gf-btn-main { background: #1B3A6B; color: #fff; box-shadow: 5px 5px 0 #EC8A73; }
@@ -269,11 +294,93 @@ class Component extends DCLogic {
     this.onBA = e => { const t = e.target; if (t && t.matches && t.matches('.gf-ba input')) { const f = t.closest('.gf-ba'); f.style.setProperty('--pos', t.value + '%'); f.style.setProperty('--p', t.value); f.dataset.touched = '1'; } };
     document.addEventListener('input', this.onBA);
     this.hintBA();
+    this.onLBClick = e => {
+      const img = e.target && e.target.closest && e.target.closest('.gf-ba-stage img');
+      if (!img || !window.matchMedia('(max-width: 759px), (prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault(); this.openLB(img.closest('.gf-ba'), img.classList.contains('gf-ba-after') ? 1 : 0);
+    };
+    document.addEventListener('click', this.onLBClick);
+    this.onLBPop = () => { if (this.lb) this.closeLB(true); };
+    window.addEventListener('popstate', this.onLBPop);
     this.onHash = () => this.loadPost();
     window.addEventListener('hashchange', this.onHash);
   }
+  openLB(fig, idx) {
+    if (!fig || this.lb) return;
+    const srcs = [fig.querySelector('.gf-ba-before'), fig.querySelector('.gf-ba-after')].map(i => ({ src: i.currentSrc || i.src, alt: i.alt }));
+    const t = (fig.querySelector('figcaption b') || {}).textContent || '';
+    const el = document.createElement('div');
+    el.className = 'gf-lb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', t);
+    el.innerHTML = '<div class="gf-lb-top"><span class="gf-lb-title"></span><button class="gf-lb-x" aria-label="關閉">×</button></div><div class="gf-lb-view"><img class="gf-lb-img" alt=""></div><div class="gf-lb-bar"><button data-i="0">改變前</button><button data-i="1">改變後</button></div><p class="gf-lb-hint">兩指放大・點兩下放大・左右滑動切換</p>';
+    el.querySelector('.gf-lb-title').textContent = t;
+    document.body.appendChild(el);
+    const img = el.querySelector('.gf-lb-img'), view = el.querySelector('.gf-lb-view');
+    const st = { i: idx, s: 1, x: 0, y: 0 };
+    const apply = (anim) => { img.style.transition = anim ? 'transform .25s ease' : 'none'; img.style.transform = `translate(${st.x}px, ${st.y}px) scale(${st.s})`; };
+    const clamp = () => {
+      const mx = Math.max(0, (img.offsetWidth * st.s - view.clientWidth) / 2), my = Math.max(0, (img.offsetHeight * st.s - view.clientHeight) / 2);
+      st.x = Math.min(mx, Math.max(-mx, st.x)); st.y = Math.min(my, Math.max(-my, st.y));
+    };
+    const show = i => {
+      st.i = i; st.s = 1; st.x = 0; st.y = 0; apply(false);
+      img.src = srcs[i].src; img.alt = srcs[i].alt;
+      el.querySelectorAll('.gf-lb-bar button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+    };
+    show(idx);
+    el.querySelector('.gf-lb-x').onclick = () => this.closeLB();
+    el.querySelectorAll('.gf-lb-bar button').forEach(b => b.onclick = () => show(+b.dataset.i));
+    let t0 = null, lastTap = 0;
+    const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    view.addEventListener('touchstart', e => {
+      const ts = e.touches;
+      if (ts.length === 2) t0 = { pinch: true, d: dist(ts[0], ts[1]), s: st.s, x: st.x, y: st.y };
+      else if (ts.length === 1) t0 = { pinch: false, px: ts[0].clientX, py: ts[0].clientY, x: st.x, y: st.y, t: Date.now() };
+    }, { passive: true });
+    view.addEventListener('touchmove', e => {
+      e.preventDefault(); const ts = e.touches; if (!t0) return;
+      if (t0.pinch && ts.length === 2) { st.s = Math.min(4, Math.max(1, t0.s * dist(ts[0], ts[1]) / t0.d)); clamp(); apply(false); }
+      else if (!t0.pinch && ts.length === 1) {
+        const dx = ts[0].clientX - t0.px, dy = ts[0].clientY - t0.py;
+        if (st.s > 1.01) { st.x = t0.x + dx; st.y = t0.y + dy; clamp(); } else { st.x = dx; st.y = 0; }
+        apply(false);
+      }
+    }, { passive: false });
+    view.addEventListener('touchend', e => {
+      if (!t0 || e.touches.length) { if (e.touches.length === 1) t0 = { pinch: false, px: e.touches[0].clientX, py: e.touches[0].clientY, x: st.x, y: st.y, t: Date.now() }; return; }
+      const was = t0; t0 = null;
+      if (was.pinch) { if (st.s < 1.05) { st.s = 1; st.x = 0; st.y = 0; apply(true); } return; }
+      const end = e.changedTouches[0], dx = end.clientX - was.px, dy = end.clientY - was.py;
+      if (st.s <= 1.01) {
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { show(dx < 0 ? Math.min(1, st.i + 1) : Math.max(0, st.i - 1)); return; }
+        st.x = 0; apply(true);
+      }
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && Date.now() - was.t < 300) {
+        const now = Date.now();
+        if (now - lastTap < 320) {
+          lastTap = 0;
+          if (st.s > 1.01) { st.s = 1; st.x = 0; st.y = 0; }
+          else { const r = view.getBoundingClientRect(); st.s = 2.5; st.x = -(end.clientX - r.left - r.width / 2) * 1.5; st.y = -(end.clientY - r.top - r.height / 2) * 1.5; clamp(); }
+          apply(true);
+        } else lastTap = now;
+      }
+    });
+    this.onLBKey = e => { if (e.key === 'Escape') this.closeLB(); else if (e.key === 'ArrowRight') show(1); else if (e.key === 'ArrowLeft') show(0); };
+    document.addEventListener('keydown', this.onLBKey);
+    this._lbOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    try { history.pushState({ gfLB: 1 }, ''); this._lbPushed = true; } catch (err) { this._lbPushed = false; }
+    this.lb = el; requestAnimationFrame(() => el.classList.add('on'));
+    el.querySelector('.gf-lb-x').focus();
+  }
+  closeLB(fromPop) {
+    const el = this.lb; if (!el) return; this.lb = null;
+    document.removeEventListener('keydown', this.onLBKey);
+    document.body.style.overflow = this._lbOverflow || '';
+    el.classList.remove('on'); setTimeout(() => el.remove(), 200);
+    if (!fromPop && this._lbPushed) { this._lbPushed = false; try { history.back(); } catch (err) {} }
+    this._lbPushed = false;
+  }
   hintBA() {
-    if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 759px)').matches)) return;
     const io = new IntersectionObserver(es => es.forEach(en => {
       if (!en.isIntersecting) return; io.unobserve(en.target);
       const f = en.target, inp = f.querySelector('input'), t0 = performance.now();
