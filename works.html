@@ -15,14 +15,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet">
 <title>作品集｜引力流域設計 GraviFlow Design</title>
-<meta name="description" content="引力流域設計的網站作品集：一頁式銷售頁與多頁式品牌形象網站，看每個網站如何從客戶的真實問題出發，讓專業被看見、被理解、被選擇。">
+<meta name="description" content="引力流域設計的作品集：招生頁、銷售頁與品牌形象網站，看每個案例如何從客戶的真實問題出發，把流量帶到詢問與預約。">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.graviflowdesign.com/works">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="引力流域設計 GraviFlow Design">
 <meta property="og:title" content="作品集｜引力流域設計 GraviFlow Design">
-<meta property="og:description" content="一頁式銷售頁與多頁式品牌形象網站作品，從客戶的真實問題出發。">
+<meta property="og:description" content="招生頁、銷售頁與品牌形象網站作品，從客戶的真實問題出發，把流量帶到詢問與預約。">
 <meta property="og:url" content="https://www.graviflowdesign.com/works">
 <meta property="og:image" content="https://www.graviflowdesign.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -257,7 +257,7 @@
                   </div>
                   <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px;">
                     <a href="{{ c.d.url }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; background: #1B3A6B; color: #fff; font-size: 16px; letter-spacing: .06em; padding: 12px 24px; box-shadow: 5px 5px 0 #EC8A73;" style-hover="background:#EC8A73;color:#fff">前往網站 ↗</a>
-                    <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B3A6B; color: #1B3A6B; font-size: 16px; letter-spacing: .06em; padding: 10px 22px;" style-hover="background:#1B3A6B;color:#fff">我想做類似網站 →</a>
+                    <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B3A6B; color: #1B3A6B; font-size: 16px; letter-spacing: .06em; padding: 10px 22px;" style-hover="background:#1B3A6B;color:#fff">我想要類似的規劃 →</a>
                   </div>
                   <div style="display: flex; justify-content: center; margin-top: 30px;">
                     <button type="button" onClick="{{ close }}" aria-label="收合作品內容" style="all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border: 2px solid #1B3A6B; font-size: 15px; letter-spacing: .08em; color: #1B3A6B;" style-hover="background:#1B3A6B;color:#fff"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg>收合內容</button>
@@ -350,7 +350,7 @@
                   </div>
                   <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px;">
                     <a href="{{ c.d.url }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; background: #1B3A6B; color: #fff; font-size: 16px; letter-spacing: .06em; padding: 12px 24px; box-shadow: 5px 5px 0 #EC8A73;" style-hover="background:#EC8A73;color:#fff">前往網站 ↗</a>
-                    <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B3A6B; color: #1B3A6B; font-size: 16px; letter-spacing: .06em; padding: 10px 22px;" style-hover="background:#1B3A6B;color:#fff">我想做類似網站 →</a>
+                    <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B3A6B; color: #1B3A6B; font-size: 16px; letter-spacing: .06em; padding: 10px 22px;" style-hover="background:#1B3A6B;color:#fff">我想要類似的規劃 →</a>
                   </div>
                   <div style="display: flex; justify-content: center; margin-top: 30px;">
                     <button type="button" onClick="{{ close }}" aria-label="收合作品內容" style="all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border: 2px solid #1B3A6B; font-size: 15px; letter-spacing: .08em; color: #1B3A6B;" style-hover="background:#1B3A6B;color:#fff"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg>收合內容</button>
@@ -919,8 +919,8 @@ class Component extends DCLogic {
     if (!this.heroStars) this.heroStars = this.buildHeroStars();
     const w = this.state.w, mobile = w < 960, mo = mobile && this.state.menuOpen, two = w >= 760, wide = w >= 1000;
     const { cat, open, mode, playing, ended } = this.state;
-    const CATS = [['all', '全部'], ['multi', '多頁式品牌形象網站'], ['one', '一頁式銷售頁']];
-    const GROUPS = [['multi', '多頁式品牌形象網站', 'BRAND WEBSITE'], ['one', '一頁式銷售頁', 'LANDING PAGE']];
+    const CATS = [['all', '全部'], ['one', '招生頁・銷售頁'], ['multi', '多頁式品牌形象網站']];
+    const GROUPS = [['one', '招生頁・銷售頁', 'LANDING PAGE'], ['multi', '多頁式品牌形象網站', 'BRAND WEBSITE']];
     const ORDER = ['guokao', 'mova', 'hengzhi', 'mia', 'mori', 'vivant', 'abula'];
     const openWork = (id) => {
       const wk = this.works.find(x => x.id === id);
