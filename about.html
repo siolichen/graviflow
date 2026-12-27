@@ -392,7 +392,8 @@
     #about [data-secbody-ride] > article { top: 148px; }
     #about [data-secbody-ride] > article:nth-of-type(2) { top: 162px; }
     #about [data-secbody-ride] > article:nth-of-type(3) { top: 176px; }
-    #name { padding: 190px 24px 170px !important; }
+    /* 故事卡片下方的空位只給小牌子用，深藍區往上收，跟著卡片接上來 */
+    #name { margin-top: min(0px, calc(585px - 100vh)) !important; padding: 150px 24px 170px !important; background: linear-gradient(180deg, #E4E4E4 0, #8A9CB8 45px, #2A4877 95px, #1B3A6B 140px, #1B3A6B calc(100% - 240px), #8396B3 calc(100% - 80px), #E4E4E4 100%) !important; }
     [data-name] h2 { font-size: 24px; }
     [data-so] p { font-size: 15.5px; line-height: 1.85; }
     [data-why-name] { margin-top: 110px !important; }

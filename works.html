@@ -116,9 +116,10 @@
       <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
         <nav style="display: flex; align-items: center; gap: 32px; height: 100%;">
           <a href="about.html" style="height: 100%; display: flex; align-items: center; padding: 4px 4px 0; border-bottom: 4px solid transparent; font-size: 17px; letter-spacing: .06em; color: #1B3A6B; transition: border-color .25s;" style-hover="border-bottom-color:#1B3A6B;color:#1B3A6B">關於我們</a>
+          <a href="services.html" style="height: 100%; display: flex; align-items: center; padding: 4px 4px 0; border-bottom: 4px solid transparent; font-size: 17px; letter-spacing: .06em; color: #1B3A6B; transition: border-color .25s;" style-hover="border-bottom-color:#1B3A6B;color:#1B3A6B">服務方案</a>
           <a href="#top" aria-current="page" style="height: 100%; display: flex; align-items: center; padding: 4px 4px 0; border-bottom: 4px solid #1B3A6B; font-size: 17px; letter-spacing: .06em; color: #1B3A6B;">作品集</a>
           <a href="notes.html" style="height: 100%; display: flex; align-items: center; padding: 4px 4px 0; border-bottom: 4px solid transparent; font-size: 17px; letter-spacing: .06em; color: #1B3A6B; transition: border-color .25s;" style-hover="border-bottom-color:#1B3A6B;color:#1B3A6B">獲客筆記</a>
-          <a href="#contact" style="background: #1B3A6B; color: #fff; font-size: 17px; letter-spacing: .06em; padding: 12px 26px;" style-hover="background:#EC8A73;color:#fff">免費線上諮詢</a>
+          <a href="#contact" style="background: #1B3A6B; color: #fff; font-size: 17px; letter-spacing: .06em; padding: 12px 26px;" style-hover="background:#EC8A73;color:#fff">免費聊 30 分鐘</a>
         </nav>
       </sc-if>
       <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
@@ -132,9 +133,10 @@
     <sc-if value="{{ showMenu }}" hint-placeholder-val="{{ false }}">
       <nav style="border-top: 1px solid #C2C4C8; padding: 12px 24px 28px; display: flex; flex-direction: column; align-items: stretch;">
         <a href="about.html" onClick="{{ closeMenu }}" style="font-size: 18px; letter-spacing: .06em; color: #1B3A6B; padding: 16px 4px; border-bottom: 1px solid #D2D4D8;">關於我們</a>
+        <a href="services.html" onClick="{{ closeMenu }}" style="font-size: 18px; letter-spacing: .06em; color: #1B3A6B; padding: 16px 4px; border-bottom: 1px solid #D2D4D8;">服務方案</a>
         <a href="#top" onClick="{{ closeMenu }}" style="font-size: 18px; letter-spacing: .06em; color: #1B3A6B; padding: 16px 4px; border-bottom: 1px solid #D2D4D8;">作品集</a>
         <a href="notes.html" onClick="{{ closeMenu }}" style="font-size: 18px; letter-spacing: .06em; color: #1B3A6B; padding: 16px 4px; border-bottom: 1px solid #D2D4D8;">獲客筆記</a>
-        <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" onClick="{{ closeMenu }}" style="margin-top: 20px; background: #1B3A6B; color: #fff; font-size: 17px; letter-spacing: .06em; padding: 14px 26px; text-align: center;">免費線上諮詢</a>
+        <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" onClick="{{ closeMenu }}" style="margin-top: 20px; background: #1B3A6B; color: #fff; font-size: 17px; letter-spacing: .06em; padding: 14px 26px; text-align: center;">免費聊 30 分鐘</a>
       </nav>
     </sc-if>
     <span aria-hidden="true" style="position: absolute; left: 0; bottom: -1px; width: 100%; height: 3px; overflow: hidden; pointer-events: none;"><span data-prog="" style="display: block; height: 100%; background: #1B3A6B; transform-origin: left; transform: scaleX(0);"></span></span>
@@ -257,7 +259,7 @@
                   </div>
                   <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px;">
                     <a href="{{ c.d.url }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; background: #1B3A6B; color: #fff; font-size: 16px; letter-spacing: .06em; padding: 12px 24px; box-shadow: 5px 5px 0 #EC8A73;" style-hover="background:#EC8A73;color:#fff">前往網站 ↗</a>
-                    <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B3A6B; color: #1B3A6B; font-size: 16px; letter-spacing: .06em; padding: 10px 22px;" style-hover="background:#1B3A6B;color:#fff">我想要類似的規劃 →</a>
+                    <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B3A6B; color: #1B3A6B; font-size: 16px; letter-spacing: .06em; padding: 10px 22px;" style-hover="background:#1B3A6B;color:#fff">我想要類似的規劃</a>
                   </div>
                   <div style="display: flex; justify-content: center; margin-top: 30px;">
                     <button type="button" onClick="{{ close }}" aria-label="收合作品內容" style="all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border: 2px solid #1B3A6B; font-size: 15px; letter-spacing: .08em; color: #1B3A6B;" style-hover="background:#1B3A6B;color:#fff"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg>收合內容</button>
@@ -350,7 +352,7 @@
                   </div>
                   <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px;">
                     <a href="{{ c.d.url }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; background: #1B3A6B; color: #fff; font-size: 16px; letter-spacing: .06em; padding: 12px 24px; box-shadow: 5px 5px 0 #EC8A73;" style-hover="background:#EC8A73;color:#fff">前往網站 ↗</a>
-                    <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B3A6B; color: #1B3A6B; font-size: 16px; letter-spacing: .06em; padding: 10px 22px;" style-hover="background:#1B3A6B;color:#fff">我想要類似的規劃 →</a>
+                    <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B3A6B; color: #1B3A6B; font-size: 16px; letter-spacing: .06em; padding: 10px 22px;" style-hover="background:#1B3A6B;color:#fff">我想要類似的規劃</a>
                   </div>
                   <div style="display: flex; justify-content: center; margin-top: 30px;">
                     <button type="button" onClick="{{ close }}" aria-label="收合作品內容" style="all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border: 2px solid #1B3A6B; font-size: 15px; letter-spacing: .08em; color: #1B3A6B;" style-hover="background:#1B3A6B;color:#fff"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg>收合內容</button>
@@ -373,7 +375,7 @@
       </div>
       <span style="margin-top: 32px; display: inline-flex;">
         <span style="display: inline-flex; animation: gf-pulse 2.4s ease-in-out infinite;">
-          <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="background: #EC8A73; color: #fff; font-size: 19px; font-weight: 600; letter-spacing: .06em; padding: 12px 32px; box-shadow: 6px 6px 0 #10264A;" style-hover="color:#fff;background:#1B3A6B">免費線上諮詢 →</a>
+          <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="background: #EC8A73; color: #fff; font-size: 19px; font-weight: 600; letter-spacing: .06em; padding: 12px 32px; box-shadow: 6px 6px 0 #10264A;" style-hover="color:#fff;background:#1B3A6B">免費聊 30 分鐘</a>
         </span>
       </span>
     </div>
