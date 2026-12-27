@@ -4,7 +4,7 @@
 - 本機預覽：直接雙擊 index.html。
 
 ## 頁面
-index.html 首頁｜about.html 關於我們｜works.html 作品集｜notes.html 獲客筆記列表｜post.html 文章範本（所有文章共用，網址 /notes/文章代稱）｜privacy.html、refund.html 政策頁｜404.html
+index.html 首頁｜services.html 服務方案｜about.html 關於我們｜works.html 作品集｜notes.html 獲客筆記列表｜post.html 文章範本（所有文章共用，網址 /notes/文章代稱）｜privacy.html、refund.html 政策頁｜404.html
 
 ## 新增一篇獲客筆記（不用新增 HTML）
 1. 圖片放進 assets/notes/文章代稱/（建議 webp）。
