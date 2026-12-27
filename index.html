@@ -332,6 +332,8 @@
     [data-foot-row] > span:last-child:empty { display: none; }
     [data-foot-row] > div { justify-content: flex-end !important; gap: 10px !important; }
   }
+  /* 螢幕很矮（手機橫放）：卡片縮到畫面內，太空人先收起來 */
+  @media (max-height: 520px) { [data-scene] [data-stage] { align-items: flex-start; padding-top: 98px; } [data-scene] [data-card] { height: calc(100vh - 122px); min-height: 0; } [data-scene] [data-astro-still-m], [data-scene] [data-astro-still] { visibility: hidden; } }
 </style>
 </helmet>
 
