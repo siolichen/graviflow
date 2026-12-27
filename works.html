@@ -372,6 +372,7 @@
       <svg viewBox="0 0 24 24" style="width: 44px; fill: #1B3A6B;"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg>
       <div style="position: relative; width: 100%; min-height: 300px; padding-top: 96px; display: flex; flex-direction: column; align-items: center;">
         <img src="assets/grid-blue.webp" alt="" style="position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: min(620px, 100%); opacity: .42; pointer-events: none;">
+        <div aria-hidden="true" style="position: absolute; z-index: 1; left: {{ ctaAstroL }}; top: {{ ctaAstroT }}; width: {{ ctaAstroW }}; pointer-events: none;"><div style="animation: gf-drift-diag 4.8s ease-in-out infinite alternate;"><img src="assets/astro-navy.webp" alt="" style="width: 100%; height: auto; display: block; transform: scaleX(-1) rotate(-12deg);"></div></div>
         <h4 style="position: relative; font-size: 24px; font-weight: 700; line-height: 1.6; letter-spacing: .04em; margin: 0;">你的專業，<br>也可以這樣說清楚。</h4>
       </div>
       <p style="position: relative; font-size: 17px; line-height: 1.9; color: #33476A; margin: 14px 0 0; word-break: keep-all; text-wrap: balance;">把你的網站、IG 或招生貼文傳來，我們先看過，再約時間聊。</p>
@@ -855,6 +856,7 @@ class Component extends DCLogic {
       starField: this.stars,
       heroStars: this.heroStars,
       heroAstroW: wide ? '205px' : '155px', heroAstroL: wide ? 'calc(50% + 95px)' : 'calc(50% + 80px)', heroAstroT: wide ? '20%' : '24%', heroAstroDisp: two ? 'block' : 'none', heroPSize: two ? '17px' : '15px',
+      ctaAstroW: two ? '180px' : '104px', ctaAstroL: two ? 'calc(50% + 190px)' : 'calc(50% + 46px)', ctaAstroT: two ? '120px' : '186px',
       h1: [...'作品集'],
       tabs: CATS.map(([k, label]) => ({ label, sel: cat === k, bg: cat === k ? '#1B3A6B' : 'transparent', fg: cat === k ? '#fff' : '#1B3A6B',
         pick: () => { if (cat === k) return; const keep = open && (k === 'all' || (this.works.find(x => x.id === open) || {}).cat === k); if (!keep) this.stopPlayer(); else this.needStart = true; this.setState({ cat: k, open: keep ? open : null }); } })),
