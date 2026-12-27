@@ -335,19 +335,19 @@
   /* ===== 服務方案頁 ===== */
   [data-plan-head] { position: relative; max-width: 760px; margin: 0 auto; text-align: center; }
   [data-plan-head] [data-astro-still] { width: 190px; left: -70px; top: -30px; }
-  [data-plan] { background: #E4E4E4; border: 2px solid #1B3A6B; box-shadow: 10px 10px 0 #EC8A73; padding: 34px 28px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  [data-plan] { background: #E4E4E4; border: 2px solid #1B3A6B; box-shadow: 10px 10px 0 #EC8A73; padding: 24px 22px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; }
   [data-plan] h3 { font-size: 24px; font-weight: 700; line-height: 1.5; letter-spacing: .06em; margin: 0; padding: 0 6px; white-space: nowrap; background: linear-gradient(transparent 55%, #EC8A73 55%) no-repeat 0 0 / 0% 100%; transition: background-size 1s cubic-bezier(.6,0,.2,1); }
-  [data-plan-say] { font-size: 19px; font-weight: 700; line-height: 1.6; letter-spacing: .02em; margin: 14px 0 0; }
-  [data-plan-img] { width: 100%; height: 190px; margin: 18px 0 20px; display: flex; align-items: center; justify-content: center; }
+  [data-plan-say] { font-size: 19px; font-weight: 700; line-height: 1.45; letter-spacing: .02em; margin: 8px 0 0 !important; }
+  [data-plan-img] { width: 100%; height: 160px; margin: 10px 0 10px; display: flex; align-items: center; justify-content: center; }
   [data-plan-img] img { max-width: 230px; max-height: 100%; object-fit: contain; }
   /* 漏斗原圖四周留白多，放大到圖案本身跟另外兩張一樣大 */
   [data-plan-img="funnel"] img { max-width: none; max-height: none; height: 125%; width: auto; }
-  [data-plan-time] { font-size: 20px; font-weight: 700; line-height: 1.6; letter-spacing: .03em; margin: 0; width: 100%; border-bottom: 2px solid #1B3A6B; padding-bottom: 12px; }
-  [data-plan-txt] { font-size: 16px; line-height: 1.9; color: #33476A; margin: 0 0 12px; text-wrap: pretty; }
-  [data-plan-price] { margin: 14px 0 16px; }
-  [data-plan-price] b { display: block; font-size: 26px; line-height: 1.5; letter-spacing: .03em; white-space: nowrap; }
-  [data-plan-txt]:last-of-type { margin-bottom: 24px !important; }
-  [data-plan-btn] { margin-top: auto; background: #1B3A6B; color: #fff; font-size: 17px; font-weight: 600; letter-spacing: .06em; padding: 10px 28px; transition: background .2s; }
+  [data-plan-time] { font-size: 20px; font-weight: 700; line-height: 1.5; letter-spacing: .03em; margin: 0 !important; width: 100%; border-bottom: 2px solid #1B3A6B; padding-bottom: 8px; }
+  [data-plan-txt] { font-size: 16px; line-height: 1.65; color: #33476A; margin: 0 0 8px !important; text-wrap: pretty; }
+  [data-plan-price] { margin: 8px 0 8px; }
+  [data-plan-price] b { display: block; font-size: 26px; line-height: 1.4; letter-spacing: .03em; white-space: nowrap; }
+  [data-plan-txt]:last-of-type { margin-bottom: 16px !important; }
+  [data-plan-btn] { margin-top: auto; background: #1B3A6B; color: #fff; font-size: 17px; font-weight: 600; letter-spacing: .06em; padding: 8px 28px; transition: background .2s; }
   [data-plan-btn]:hover { background: #EC8A73; color: #fff; }
   /* 內文只在標點後面換行，不把詞切開 */
   [data-plan] p, [data-promise-list] p, [data-flow-card] p { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; text-wrap: balance !important; }
@@ -369,16 +369,15 @@
     #plans { scroll-margin-top: -30px; }
     [data-plan-head] h2 { font-size: 24px !important; }
     [data-plan-head] [data-astro-still-m] { width: 112px; left: -4px; top: -78px; }
-    [data-plan] { padding: 22px 18px 24px; }
+    [data-plan] { padding: 18px 16px 20px; }
     [data-plan] h3 { font-size: 21px; }
-    [data-plan-say] { font-size: 17px; margin-top: 10px; }
-    [data-plan-img] { height: 170px; margin: 12px 0 14px; }
-    [data-plan-img] img { max-width: 205px; }
+    [data-plan-say] { font-size: 17px; }
+    [data-plan-img] { height: 145px; margin: 8px 0 8px; }
+    [data-plan-img] img { max-width: 190px; }
     [data-plan-img="funnel"] img { max-width: none; }
-    [data-plan-time] { font-size: 18px; padding-bottom: 9px; }
-    [data-plan-txt] { font-size: 14.5px; line-height: 1.75; }
-    [data-plan-txt] { margin-bottom: 10px; }
-    [data-plan-price] { margin: 10px 0 12px; }
+    [data-plan-time] { font-size: 18px; padding-bottom: 7px; }
+    [data-plan-txt] { font-size: 14.5px; line-height: 1.6; }
+    [data-plan-price] { margin: 6px 0 6px; }
     [data-plan-price] b { font-size: 23px; }
     [data-plan-btn] { font-size: 16px; }
     #promise { margin-top: 20px !important; padding: 140px 24px 150px !important; }
