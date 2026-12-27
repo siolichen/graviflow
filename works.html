@@ -14,15 +14,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet">
-<title>作品集｜引力流域設計 GraviFlow Design</title>
-<meta name="description" content="引力流域設計的作品集：招生頁、銷售頁與品牌形象網站，看每個案例如何從客戶的真實問題出發，把流量帶到詢問與預約。">
+<title>作品集｜講師、教練、顧問的網站設計案例｜引力流域設計</title>
+<meta name="description" content="看引力流域設計做過的一頁式網站和形象網站：每個作品原本卡在哪、我們怎麼做、網站能幫上什麼忙。概念示範作品都有清楚標示。">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.graviflowdesign.com/works">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="引力流域設計 GraviFlow Design">
-<meta property="og:title" content="作品集｜引力流域設計 GraviFlow Design">
-<meta property="og:description" content="招生頁、銷售頁與品牌形象網站作品，從客戶的真實問題出發，把流量帶到詢問與預約。">
+<meta property="og:title" content="作品集｜講師、教練、顧問的網站設計案例｜引力流域設計">
+<meta property="og:description" content="看引力流域設計做過的一頁式網站和形象網站：每個作品原本卡在哪、我們怎麼做、網站能幫上什麼忙。概念示範作品都有清楚標示。">
 <meta property="og:url" content="https://www.graviflowdesign.com/works">
 <meta property="og:image" content="https://www.graviflowdesign.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -150,6 +150,7 @@
     <div style="position: relative; z-index: 6; max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px;">
       <p data-seq="p" style="font-size: 16px; letter-spacing: .3em; color: #EC8A73; margin: 0;">PORTFOLIO</p>
       <h1 aria-label="作品集" style="font-size: 40px; font-weight: 700; line-height: 1.5; letter-spacing: .1em; color: #fff; margin: 0;"><span aria-hidden="true" style="display: inline-block;"><sc-for list="{{ h1 }}" as="ch" hint-placeholder-count="3"><span data-ch="" style="display: inline-block;">{{ ch }}</span></sc-for></span></h1>
+      <p data-seq="p" style="font-size: 18px; line-height: 1.9; letter-spacing: .04em; color: #fff; margin: 0;">找一個跟你最像或感興趣的，<br>看看我們怎麼把專業說清楚。</p>
     </div>
   </section>
 
@@ -179,19 +180,20 @@
                       <span style="font-size: 13px; letter-spacing: .12em; color: #EC8A73; white-space: normal;">{{ c.industry }}</span>
                       <span style="font-size: 22px; font-weight: 700; letter-spacing: .04em; line-height: 1.5; white-space: normal;">{{ c.name }}</span>
                       <span style="font-size: 15.5px; line-height: 1.9; color: #33476A; white-space: normal; flex: 1;">{{ c.short }}</span>
-                      <span style="margin-top: 8px; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: .06em; color: #1B3A6B;">{{ c.cta }}<span style="display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: #1B3A6B; color: #fff; align-items: center; justify-content: center; font-size: 15px; transition: transform .35s; transform: {{ c.arrowRot }};">↓</span></span>
+                      <span style="margin-top: 8px; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: .06em; color: #1B3A6B;">{{ c.cta }}<span style="display: inline-flex; width: 28px; height: 28px; background: #1B3A6B; color: #fff; align-items: center; justify-content: center;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" style="transition: transform .35s; transform: {{ c.arrowRot }};"><path d="M12 4v16M4 12h16"></path></svg></span></span>
                     </span>
                   </button>
                 </article>
               </sc-if>
               <sc-if value="{{ c.isDetail }}" hint-placeholder-val="{{ false }}">
                 <div data-detail="" id="work-detail" role="region" aria-label="{{ c.d.name }} 作品詳細內容" style="grid-column: 1 / -1; position: relative; background: #EDEDED; border: 2px solid #1B3A6B; box-shadow: 10px 10px 0 #EC8A73; padding: {{ dPad }}; scroll-margin-top: 104px;">
-                  <button type="button" onClick="{{ close }}" aria-label="收合作品內容" style="all: unset; cursor: pointer; position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; z-index: 2;" style-hover="color:#EC8A73"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
-                  <div style="display: grid; grid-template-columns: {{ dCols }}; gap: 44px; align-items: center;">
+                  <sc-if value="{{ c.d.concept }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 0; top: 0; background: #1B3A6B; color: #fff; font-size: 13px; line-height: 1.5; letter-spacing: .12em; padding: 4px 14px 5px;">概念示範</span></sc-if>
+                  <button type="button" onClick="{{ close }}" aria-label="收起作品內容" style="all: unset; cursor: pointer; position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; z-index: 2;" style-hover="color:#EC8A73"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+                  <div style="display: grid; grid-template-columns: {{ dCols }}; gap: 44px; align-items: center; margin-top: {{ c.d.topGap }};">
                     <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
                       <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-right: 40px;">
                         <sc-for list="{{ c.d.chips }}" as="chip" hint-placeholder-count="2">
-                          <span style="font-size: 13px; letter-spacing: .06em; padding: 5px 14px; border: 1px solid #1B3A6B; border-radius: 999px; background: #E4E4E4;">{{ chip }}</span>
+                          <span style="font-size: 13px; letter-spacing: .06em; padding: 5px 14px; border: 1px solid #1B3A6B; background: #E4E4E4;">{{ chip }}</span>
                         </sc-for>
                       </div>
                       <h3 style="font-size: 30px; font-weight: 700; line-height: 1.45; letter-spacing: .04em; margin: 0;">{{ c.d.name }}</h3>
@@ -239,30 +241,29 @@
                     <sc-if value="{{ c.d.hasTabs }}" hint-placeholder-val="{{ false }}">
                       <div role="tablist" aria-label="案例說明" style="display: flex; width: 100%; max-width: 100%; box-sizing: border-box; border: 2px solid #1B3A6B; margin-bottom: 4px; overflow: hidden;">
                         <sc-for list="{{ c.d.tabs }}" as="tb" hint-placeholder-count="3">
-                          <button type="button" role="tab" aria-selected="{{ tb.sel }}" onClick="{{ tb.pick }}" style="all: unset; cursor: pointer; flex: 1 1 0; min-width: 0; box-sizing: border-box; text-align: center; padding: 9px 2px; border-left: 1px solid #1B3A6B; font-size: min(11px, 2.7vw); letter-spacing: .06em; line-height: 1.3; white-space: nowrap; overflow: hidden; font-weight: 600; background: {{ tb.bg }}; color: {{ tb.fg }}; transition: background .25s, color .25s;">{{ tb.label }}</button>
+                          <button type="button" role="tab" aria-selected="{{ tb.sel }}" onClick="{{ tb.pick }}" style="all: unset; cursor: pointer; flex: 1 1 0; min-width: 0; box-sizing: border-box; text-align: center; padding: 9px 2px; border-left: 1px solid #1B3A6B; font-size: 14px; letter-spacing: .04em; line-height: 1.3; white-space: nowrap; overflow: hidden; font-weight: 600; background: {{ tb.bg }}; color: {{ tb.fg }}; transition: background .25s, color .25s;">{{ tb.label }}</button>
                         </sc-for>
                       </div>
                     </sc-if>
                     <sc-for list="{{ c.d.blocks }}" as="b" hint-placeholder-count="3">
                       <div style="display: grid; grid-template-columns: {{ csvCols }}; gap: 14px 40px; padding: 26px 0; border-top: {{ csvBorder }};">
                         <div style="display: flex; flex-direction: column; gap: 8px;">
-                          <span style="font-size: 11px; letter-spacing: .22em; color: #1B3A6B; font-weight: 600;">{{ b.en }}</span>
-                          <h4 data-csv-h="" style="font-size: 16px; font-weight: 700; line-height: 1.6; letter-spacing: .02em; margin: 0;">{{ b.head }}</h4>
+                          <h4 data-csv-h="" style="font-size: 19px; font-weight: 700; line-height: 1.6; letter-spacing: .02em; margin: 0;">{{ b.head }}</h4>
                         </div>
                         <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;">
                           <sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3">
-                            <li style="position: relative; padding-left: 18px; font-size: 15.5px; line-height: 1.9; color: {{ it.color }}; font-weight: {{ it.weight }};"><span aria-hidden="true" style="position: absolute; left: 0; top: .78em; width: 7px; height: 7px; background: #EC8A73; transform: rotate(45deg);"></span>{{ it.t }}</li>
+                            <li style="position: relative; padding-left: 18px; font-size: 15.5px; line-height: 1.9; color: #33476A; font-weight: 500;"><span aria-hidden="true" style="position: absolute; left: 0; top: .78em; width: 7px; height: 7px; background: #EC8A73; transform: rotate(45deg);"></span>{{ it.t }}</li>
                           </sc-for>
                         </ul>
                       </div>
                     </sc-for>
                   </div>
                   <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px;">
-                    <a href="{{ c.d.url }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; background: #1B3A6B; color: #fff; font-size: 16px; letter-spacing: .06em; padding: 12px 24px; box-shadow: 5px 5px 0 #EC8A73;" style-hover="background:#EC8A73;color:#fff">前往網站 ↗</a>
-                    <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B3A6B; color: #1B3A6B; font-size: 16px; letter-spacing: .06em; padding: 10px 22px;" style-hover="background:#1B3A6B;color:#fff">我想要類似的規劃</a>
+                    <a href="{{ c.d.url }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; background: #1B3A6B; color: #fff; font-size: 16px; letter-spacing: .06em; padding: 12px 24px; box-shadow: 5px 5px 0 #EC8A73;" style-hover="background:#EC8A73;color:#fff">前往網站</a>
+                    <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B3A6B; color: #1B3A6B; font-size: 16px; letter-spacing: .06em; padding: 10px 22px;" style-hover="background:#1B3A6B;color:#fff">我也想做類似的</a>
                   </div>
                   <div style="display: flex; justify-content: center; margin-top: 30px;">
-                    <button type="button" onClick="{{ close }}" aria-label="收合作品內容" style="all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border: 2px solid #1B3A6B; font-size: 15px; letter-spacing: .08em; color: #1B3A6B;" style-hover="background:#1B3A6B;color:#fff"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg>收合內容</button>
+                    <button type="button" onClick="{{ close }}" aria-label="收起作品內容" style="all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border: 2px solid #1B3A6B; font-size: 15px; letter-spacing: .08em; color: #1B3A6B;" style-hover="background:#1B3A6B;color:#fff"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg>收起來</button>
                   </div>
                 </div>
               </sc-if>
@@ -279,12 +280,13 @@
             <div style="margin-top: 28px;">
               <sc-if value="{{ c.isDetail }}" hint-placeholder-val="{{ false }}">
                 <div data-detail="" id="work-detail" role="region" aria-label="{{ c.d.name }} 作品詳細內容" style="grid-column: 1 / -1; position: relative; background: #EDEDED; border: 2px solid #1B3A6B; box-shadow: 10px 10px 0 #EC8A73; padding: {{ dPad }}; scroll-margin-top: 104px;">
-                  <button type="button" onClick="{{ close }}" aria-label="收合作品內容" style="all: unset; cursor: pointer; position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; z-index: 2;" style-hover="color:#EC8A73"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
-                  <div style="display: grid; grid-template-columns: {{ dCols }}; gap: 44px; align-items: center;">
+                  <sc-if value="{{ c.d.concept }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 0; top: 0; background: #1B3A6B; color: #fff; font-size: 13px; line-height: 1.5; letter-spacing: .12em; padding: 4px 14px 5px;">概念示範</span></sc-if>
+                  <button type="button" onClick="{{ close }}" aria-label="收起作品內容" style="all: unset; cursor: pointer; position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; z-index: 2;" style-hover="color:#EC8A73"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+                  <div style="display: grid; grid-template-columns: {{ dCols }}; gap: 44px; align-items: center; margin-top: {{ c.d.topGap }};">
                     <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
                       <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-right: 40px;">
                         <sc-for list="{{ c.d.chips }}" as="chip" hint-placeholder-count="2">
-                          <span style="font-size: 13px; letter-spacing: .06em; padding: 5px 14px; border: 1px solid #1B3A6B; border-radius: 999px; background: #E4E4E4;">{{ chip }}</span>
+                          <span style="font-size: 13px; letter-spacing: .06em; padding: 5px 14px; border: 1px solid #1B3A6B; background: #E4E4E4;">{{ chip }}</span>
                         </sc-for>
                       </div>
                       <h3 style="font-size: 30px; font-weight: 700; line-height: 1.45; letter-spacing: .04em; margin: 0;">{{ c.d.name }}</h3>
@@ -332,30 +334,29 @@
                     <sc-if value="{{ c.d.hasTabs }}" hint-placeholder-val="{{ false }}">
                       <div role="tablist" aria-label="案例說明" style="display: flex; width: 100%; max-width: 100%; box-sizing: border-box; border: 2px solid #1B3A6B; margin-bottom: 4px; overflow: hidden;">
                         <sc-for list="{{ c.d.tabs }}" as="tb" hint-placeholder-count="3">
-                          <button type="button" role="tab" aria-selected="{{ tb.sel }}" onClick="{{ tb.pick }}" style="all: unset; cursor: pointer; flex: 1 1 0; min-width: 0; box-sizing: border-box; text-align: center; padding: 9px 2px; border-left: 1px solid #1B3A6B; font-size: min(11px, 2.7vw); letter-spacing: .06em; line-height: 1.3; white-space: nowrap; overflow: hidden; font-weight: 600; background: {{ tb.bg }}; color: {{ tb.fg }}; transition: background .25s, color .25s;">{{ tb.label }}</button>
+                          <button type="button" role="tab" aria-selected="{{ tb.sel }}" onClick="{{ tb.pick }}" style="all: unset; cursor: pointer; flex: 1 1 0; min-width: 0; box-sizing: border-box; text-align: center; padding: 9px 2px; border-left: 1px solid #1B3A6B; font-size: 14px; letter-spacing: .04em; line-height: 1.3; white-space: nowrap; overflow: hidden; font-weight: 600; background: {{ tb.bg }}; color: {{ tb.fg }}; transition: background .25s, color .25s;">{{ tb.label }}</button>
                         </sc-for>
                       </div>
                     </sc-if>
                     <sc-for list="{{ c.d.blocks }}" as="b" hint-placeholder-count="3">
                       <div style="display: grid; grid-template-columns: {{ csvCols }}; gap: 14px 40px; padding: 26px 0; border-top: {{ csvBorder }};">
                         <div style="display: flex; flex-direction: column; gap: 8px;">
-                          <span style="font-size: 11px; letter-spacing: .22em; color: #1B3A6B; font-weight: 600;">{{ b.en }}</span>
-                          <h4 data-csv-h="" style="font-size: 16px; font-weight: 700; line-height: 1.6; letter-spacing: .02em; margin: 0;">{{ b.head }}</h4>
+                          <h4 data-csv-h="" style="font-size: 19px; font-weight: 700; line-height: 1.6; letter-spacing: .02em; margin: 0;">{{ b.head }}</h4>
                         </div>
                         <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;">
                           <sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3">
-                            <li style="position: relative; padding-left: 18px; font-size: 15.5px; line-height: 1.9; color: {{ it.color }}; font-weight: {{ it.weight }};"><span aria-hidden="true" style="position: absolute; left: 0; top: .78em; width: 7px; height: 7px; background: #EC8A73; transform: rotate(45deg);"></span>{{ it.t }}</li>
+                            <li style="position: relative; padding-left: 18px; font-size: 15.5px; line-height: 1.9; color: #33476A; font-weight: 500;"><span aria-hidden="true" style="position: absolute; left: 0; top: .78em; width: 7px; height: 7px; background: #EC8A73; transform: rotate(45deg);"></span>{{ it.t }}</li>
                           </sc-for>
                         </ul>
                       </div>
                     </sc-for>
                   </div>
                   <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px;">
-                    <a href="{{ c.d.url }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; background: #1B3A6B; color: #fff; font-size: 16px; letter-spacing: .06em; padding: 12px 24px; box-shadow: 5px 5px 0 #EC8A73;" style-hover="background:#EC8A73;color:#fff">前往網站 ↗</a>
-                    <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B3A6B; color: #1B3A6B; font-size: 16px; letter-spacing: .06em; padding: 10px 22px;" style-hover="background:#1B3A6B;color:#fff">我想要類似的規劃</a>
+                    <a href="{{ c.d.url }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; background: #1B3A6B; color: #fff; font-size: 16px; letter-spacing: .06em; padding: 12px 24px; box-shadow: 5px 5px 0 #EC8A73;" style-hover="background:#EC8A73;color:#fff">前往網站</a>
+                    <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B3A6B; color: #1B3A6B; font-size: 16px; letter-spacing: .06em; padding: 10px 22px;" style-hover="background:#1B3A6B;color:#fff">我也想做類似的</a>
                   </div>
                   <div style="display: flex; justify-content: center; margin-top: 30px;">
-                    <button type="button" onClick="{{ close }}" aria-label="收合作品內容" style="all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border: 2px solid #1B3A6B; font-size: 15px; letter-spacing: .08em; color: #1B3A6B;" style-hover="background:#1B3A6B;color:#fff"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg>收合內容</button>
+                    <button type="button" onClick="{{ close }}" aria-label="收起作品內容" style="all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border: 2px solid #1B3A6B; font-size: 15px; letter-spacing: .08em; color: #1B3A6B;" style-hover="background:#1B3A6B;color:#fff"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg>收起來</button>
                   </div>
                 </div>
               </sc-if>
@@ -371,11 +372,12 @@
       <svg viewBox="0 0 24 24" style="width: 44px; fill: #1B3A6B;"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg>
       <div style="position: relative; width: 100%; min-height: 300px; padding-top: 96px; display: flex; flex-direction: column; align-items: center;">
         <img src="assets/grid-blue.webp" alt="" style="position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: min(620px, 100%); opacity: .42; pointer-events: none;">
-        <h4 style="position: relative; font-size: 24px; font-weight: 700; line-height: 1.6; letter-spacing: .04em; margin: 0;">看到喜歡的作品了嗎？<br>讓你的專業，<br>也成為吸引對的人的引力。</h4>
+        <h4 style="position: relative; font-size: 24px; font-weight: 700; line-height: 1.6; letter-spacing: .04em; margin: 0;">你的專業，<br>也可以這樣說清楚。</h4>
       </div>
-      <span style="margin-top: 32px; display: inline-flex;">
+      <p style="position: relative; font-size: 17px; line-height: 1.9; color: #33476A; margin: 14px 0 0; word-break: keep-all; text-wrap: balance;">把你的網站、IG 或招生貼文傳來，我們先看過，再約時間聊。</p>
+      <span style="margin-top: 26px; display: inline-flex;">
         <span style="display: inline-flex; animation: gf-pulse 2.4s ease-in-out infinite;">
-          <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="background: #EC8A73; color: #fff; font-size: 19px; font-weight: 600; letter-spacing: .06em; padding: 12px 32px; box-shadow: 6px 6px 0 #10264A;" style-hover="color:#fff;background:#1B3A6B">免費聊 30 分鐘</a>
+          <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="background: #EC8A73; color: #fff; font-size: 19px; font-weight: 600; letter-spacing: .06em; padding: 12px 32px; box-shadow: 6px 6px 0 #10264A;" style-hover="color:#fff;background:#1B3A6B">加 LINE，約 30 分鐘</a>
         </span>
       </span>
     </div>
@@ -413,382 +415,257 @@
 class Component extends DCLogic {
   works = [
  {
-  "id": "vivant",
-  "cat": "one",
-  "name": "自我對話陪伴師薇凡",
-  "industry": "個人成長教練、個人品牌",
-  "short": "將抽象的「自我對話」轉化成容易理解的服務內容，讓訪客先理解、建立信任，再走向詢問與預約。",
-  "url": "https://siolichen.ifreepractice.com/ifa-page/vivant/",
-  "hero": "assets/works/vivant-hero.webp",
-  "desk": "assets/works/vivant-desk.mp4",
-  "mob": "assets/works/vivant-mob.mp4",
-  "cha": {
-   "head": "服務很有價值，但第一次接觸的人不容易理解",
-   "items": [
-    {
-     "t": "「自我對話」屬於抽象服務，客戶第一眼不容易理解「這是什麼、能幫我什麼」。",
-     "b": false
-    },
-    {
-     "t": "許多時間花在重複說明服務內容與進行方式。",
-     "b": false
-    },
-    {
-     "t": "在還沒有理解服務價值之前，訪客自然也很難直接做出預約決定。",
-     "b": false
-    }
-   ]
-  },
-  "sol": {
-   "head": "從客戶的真實困擾開始，而不是急著介紹服務",
-   "items": [
-    {
-     "t": "首頁先從愛情、人際、工作等常見內在困擾切入，讓訪客先辨識「這是不是我的問題」。",
-     "b": false
-    },
-    {
-     "t": "再逐步說明什麼是自我對話、服務如何進行，以及能帶來什麼幫助。",
-     "b": false
-    },
-    {
-     "t": "將原本需要本人一一解釋的內容整理成完整服務銷售頁，再導向預約。",
-     "b": false
-    }
-   ]
-  },
-  "val": {
-   "head": "讓網站先完成理解與信任，再把需求帶進來",
-   "items": [
-    {
-     "t": "減少重複說明服務所花的時間。",
-     "b": false
-    },
-    {
-     "t": "第一次接觸的客戶也能自己理解服務內容。",
-     "b": false
-    },
-    {
-     "t": "網站上線後，客戶回饋詢問與預約都有增加。",
-     "b": true
-    }
-   ]
-  }
- },
- {
-  "id": "abula",
-  "cat": "one",
-  "name": "阿布拉旅遊、商務包車",
-  "industry": "包車接送・在地服務",
-  "short": "把原本靠 LINE 說明的包車服務整理成品牌網站，讓新客戶先看懂服務，確認車輛與司機特質，再進一步詢問。",
-  "url": "https://www.aburakenji.com",
-  "hero": "assets/works/abula-hero.webp",
-  "desk": "assets/works/abula-desk.mp4",
-  "mob": "assets/works/abula-mob.mp4",
-  "cha": {
-   "head": "服務靠介紹而來，但新客戶缺少建立信任的地方",
-   "items": [
-    {
-     "t": "客源主要來自旅行社、介紹與既有關係，新客戶對司機本人與服務品質缺少認識。",
-     "b": false
-    },
-    {
-     "t": "車輛、接送服務與相關資訊需要透過 LINE 重複說明。",
-     "b": false
-    },
-    {
-     "t": "社群、QR Code 或轉介紹帶來的人，沒有完整的品牌入口可以進一步了解。",
-     "b": false
-    }
-   ]
-  },
-  "sol": {
-   "head": "把「人、車、服務」一起變成信任內容",
-   "items": [
-    {
-     "t": "集中呈現服務內容、車輛資訊與司機本人，讓客戶不用靠零散訊息拼湊。",
-     "b": false
-    },
-    {
-     "t": "以實際服務情境建立個人品牌感，而不是做成一般車隊型網站。",
-     "b": false
-    },
-    {
-     "t": "將不同來源的客戶統一導向網站，再進一步聯絡詢問。",
-     "b": false
-    }
-   ]
-  },
-  "val": {
-   "head": "從口頭介紹，變成可以直接分享的品牌入口",
-   "items": [
-    {
-     "t": "有人詢問時，可以直接提供網站，不必每次從頭說明。",
-     "b": false
-    },
-    {
-     "t": "第一次認識阿布拉的客戶，也能先了解服務與本人。",
-     "b": false
-    },
-    {
-     "t": "讓旅行社介紹、熟客轉介、社群與 QR Code 都有一致的承接入口。",
-     "b": false
-    }
-   ]
-  }
- },
- {
   "id": "guokao",
   "cat": "multi",
+  "concept": false,
   "name": "國考學姐 Zora",
-  "industry": "知識型個人品牌・教育．國考輔導",
-  "short": "將社群流量、免費資源與付費服務整合成完整獲客路徑，讓網站從品牌介紹進一步承接名單與諮詢。",
+  "industry": "國考備考教學・個人品牌",
+  "short": "免費資源、電子報和諮詢放在同一個網站。考生看得懂可以先從哪裡開始。",
   "url": "https://www.zoraexam.com",
   "hero": "assets/works/guokao-hero.webp",
   "desk": "assets/works/guokao-desk.mp4",
   "mob": "assets/works/guokao-mob.mp4",
-  "cha": {
-   "head": "有流量、有專業，卻沒有一個地方把客戶接住",
-   "items": [
-    {
-     "t": "國考經歷、備考方法與服務資訊散落，考生需要自己拼湊「你是誰、能幫我什麼」。",
-     "b": false
-    },
-    {
-     "t": "備考策略諮詢需要花時間說明服務價值與方式，成交前溝通成本高。",
-     "b": false
-    },
-    {
-     "t": "社群雖有流量，卻缺少自己的名單機制，訪客離開後難以持續接觸。",
-     "b": false
-    }
-   ]
-  },
-  "sol": {
-   "head": "把網站設計成一條從「認識」到「諮詢」的路徑",
-   "items": [
-    {
-     "t": "首頁直接呈現「9 次國考 0 落榜、跨三類行政、最快 3–8 月上榜」，快速建立專業辨識。",
-     "b": false
-    },
-    {
-     "t": "建置以電子郵件名單索取「五維能力盲點診斷表」承接社群流量，將訪客轉為 Email 名單。",
-     "b": false
-    },
-    {
-     "t": "整合個人經歷、文章、免費資源與服務，讓考生可以一路從認識、信任走向諮詢。",
-     "b": false
-    }
-   ]
-  },
-  "val": {
-   "head": "網站開始替品牌完成「說明、留客與篩選」",
-   "items": [
-    {
-     "t": "減少超過一半的前期溝通時間，詢問者進站後已能先理解品牌與服務。",
-     "b": true
-    },
-    {
-     "t": "社群流量不再只有瀏覽，而能進一步累積自己的潛在客戶名單。",
-     "b": false
-    },
-    {
-     "t": "讓真正理解服務、具有需求的考生再進一步詢問。",
-     "b": false
-    }
-   ]
-  }
- },
- {
-  "id": "mova",
-  "cat": "multi",
-  "name": "女性專屬訓練健身 MOVA",
-  "industry": "女性健身教練服務．運動",
-  "short": "從女性開始健身時真正擔心的問題出發，降低第一次踏進訓練空間的心理門檻。",
-  "url": "https://07mova.vercel.app",
-  "hero": "assets/works/mova-hero.webp",
-  "desk": "assets/works/mova-desk.mp4",
-  "mob": "assets/works/mova-mob.mp4",
-  "cha": {
-   "head": "不是不想運動，而是不確定「這裡適不適合我」",
-   "items": [
-    {
-     "t": "初次健身的女性可能擔心跟不上、被比較、不知道怎麼開始。",
-     "b": false
-    },
-    {
-     "t": "只展示器材與課程，很難消除這些心理阻力。",
-     "b": false
-    },
-    {
-     "t": "教練服務需要先建立「我可以放心把自己交給你」的信任。",
-     "b": false
-    }
-   ]
-  },
-  "sol": {
-   "head": "先回答心理門檻，再介紹訓練服務",
-   "items": [
-    {
-     "t": "從女性常見的健身需求與顧慮切入。",
-     "b": false
-    },
-    {
-     "t": "呈現訓練方式、教練理念與空間氛圍，降低陌生感。",
-     "b": false
-    },
-    {
-     "t": "再將有興趣的訪客導向適合的課程與諮詢。",
-     "b": false
-    }
-   ]
-  },
-  "val": {
-   "head": "讓網站先替第一次來的人降低不安",
-   "items": [
-    {
-     "t": "訪客更容易判斷自己是否適合這個訓練環境。",
-     "b": false
-    },
-    {
-     "t": "教練專業之外，也建立品牌的親近感與安全感。",
-     "b": false
-    },
-    {
-     "t": "用「不只為了瘦，練的是女性真正需要的身體能力。」來傳達工作室理念。",
-     "b": false
-    },
-    {
-     "t": "讓「想開始但還在猶豫」的人因網站詳細資訊更容易跨出詢問的下一步。",
-     "b": false
-    }
-   ]
-  }
- },
- {
-  "id": "hengzhi",
-  "cat": "multi",
-  "name": "衡知國際智權事務所",
-  "industry": "智慧財產・專業顧問",
-  "short": "重新整理高度專業的智財服務，讓企業客戶從自己的問題出發，更快找到需要的服務。",
-  "url": "https://06hengzi.vercel.app",
-  "hero": "assets/works/hengzhi-hero.webp",
-  "desk": "assets/works/hengzhi-desk.mp4",
-  "mob": "assets/works/hengzhi-mob.mp4",
-  "cha": {
-   "head": "客戶知道自己有問題，卻不一定知道專業名稱",
-   "items": [
-    {
-     "t": "智財服務專業度高，一般企業未必知道自己該找哪一項服務。",
-     "b": false
-    },
-    {
-     "t": "大量法律與專業術語容易形成理解門檻。",
-     "b": false
-    },
-    {
-     "t": "專業服務又高度依賴信任，網站必須在「看得懂」與「夠專業」之間取得平衡。",
-     "b": false
-    }
-   ]
-  },
-  "sol": {
-   "head": "把專業語言重新翻譯成客戶的決策路徑",
-   "items": [
-    {
-     "t": "重新整理服務分類與資訊層級。",
-     "b": false
-    },
-    {
-     "t": "從企業可能面臨的需求，引導到相對應的專業服務。",
-     "b": false
-    },
-    {
-     "t": "以簡潔、穩定的視覺建立國際智財顧問所需要的專業感。",
-     "b": false
-    }
-   ]
-  },
-  "val": {
-   "head": "專業不再等於難懂",
-   "items": [
-    {
-     "t": "客戶能更快判斷自己的需求該找哪項服務。",
-     "b": false
-    },
-    {
-     "t": "降低閱讀大量專業資訊的負擔。",
-     "b": false
-    },
-    {
-     "t": "讓網站同時完成專業形象與商務詢問的任務。",
-     "b": false
-    }
-   ]
-  }
+  "secs": [
+   {
+    "head": "原本卡在哪",
+    "items": [
+     "經歷、備考方法和服務放在不同地方，考生要自己拼湊。",
+     "社群有人看，看完就離開，之後很難再聯絡。"
+    ]
+   },
+   {
+    "head": "我們怎麼做",
+    "items": [
+     "首頁先放考試經歷，讓人知道可以問什麼。",
+     "用一份免費的「國考上榜五維能力診斷表」，讓有興趣的人留下 Email。",
+     "把一對一諮詢會談哪些事，一項一項寫清楚。"
+    ]
+   },
+   {
+    "head": "現在網站能做什麼",
+    "items": [
+     "考生詢問之前，可以先看懂諮詢在做什麼。",
+     "願意留下 Email 的人，之後還能繼續聯絡。"
+    ]
+   }
+  ]
  },
  {
   "id": "mia",
   "cat": "multi",
+  "concept": true,
   "name": "職涯教練林米雅",
-  "industry": "職涯教練・知識型個人品牌",
-  "short": "從轉職者的真實困境出發，串起個人專業、方法與服務，讓知識型服務更容易被理解與選擇。",
+  "industry": "職涯教練",
+  "short": "想換跑道的人，常常只知道自己卡住了。網站先陪他看懂現況，再介紹服務。",
   "url": "https://09miacareer.vercel.app",
   "hero": "assets/works/mia-hero.webp",
   "desk": "assets/works/mia-desk.mp4",
   "mob": "assets/works/mia-mob.mp4",
-  "cha": {
-   "head": "客戶知道自己卡住，卻不知道需要什麼服務",
-   "items": [
-    {
-     "t": "面對第二職涯的人，真正的問題往往不是「我要買哪堂課」，而是不知道下一步怎麼走。",
-     "b": false
-    },
-    {
-     "t": "教練的方法與價值較抽象，單列服務名稱不容易理解差異。",
-     "b": false
-    },
-    {
-     "t": "個人經歷、方法、課程與服務如果彼此分散，也難以形成完整品牌。",
-     "b": false
-    }
-   ]
-  },
-  "sol": {
-   "head": "從職涯問題開始建立服務路徑",
-   "items": [
-    {
-     "t": "先讓訪客辨識自己目前所處的職涯狀態與問題。",
-     "b": false
-    },
-    {
-     "t": "再說明品牌方法、專業背景與可以提供的協助。",
-     "b": false
-    },
-    {
-     "t": "將個人品牌、內容與服務整合成一條從認識到行動的路徑。",
-     "b": false
-    }
-   ]
-  },
-  "val": {
-   "head": "讓「我能幫你什麼」變得具體",
-   "items": [
-    {
-     "t": "客戶更容易把自己的問題與服務產生連結。",
-     "b": false
-    },
-    {
-     "t": "個人專業不再散落，而形成完整的方法與品牌印象。",
-     "b": false
-    },
-    {
-     "t": "為後續課程、諮詢與內容行銷建立共同入口。",
-     "b": false
-    }
-   ]
-  }
+  "secs": [
+   {
+    "head": "這類客人常卡在哪",
+    "items": [
+     "來的人知道自己卡住，卻說不出需要哪一種協助。",
+     "教練的方法比較抽象，只列服務名稱，看不出差別。"
+    ]
+   },
+   {
+    "head": "我們怎麼做",
+    "items": [
+     "先列出幾種常見的職涯狀況，讓人找到自己。",
+     "再說明教練的方法、背景，以及能幫什麼忙。",
+     "最後帶到免費直播課程，讓人先從一小步開始。"
+    ]
+   },
+   {
+    "head": "這樣做，客人看得到什麼",
+    "items": [
+     "自己現在卡在哪一種狀況。",
+     "這位教練的方法，跟自己需要的合不合。"
+    ]
+   }
+  ]
  },
- {"id": "mori", "cat": "one", "name": "主打人寵共居細分市場的室內設計 MORI 設計", "industry": "室內設計・裝修工程", "short": "不只展示漂亮作品，更透過案例、理念與服務流程，讓屋主理解設計風格與合作價值。", "url": "https://02mori.vercel.app", "hero": "assets/works/mori-hero.webp", "desk": "assets/works/mori-desk.mp4", "mob": "assets/works/mori-mob.mp4", "cha": {"head": "作品很好看，不代表客戶知道為什麼要找你", "items": [{"t": "室內設計網站很容易變成作品照片集。", "b": false}, {"t": "屋主看見漂亮空間，卻不一定理解設計理念、擅長風格與服務差異。", "b": false}, {"t": "裝修是高決策成本服務，客戶在詢問前需要大量信任資訊。", "b": false}]}, "sol": {"head": "讓作品同時負責「展示」與「說服」", "items": [{"t": "以大幅空間作品建立第一印象，再帶入品牌理念。", "b": false}, {"t": "透過案例呈現設計思考，而不只是完工照片。", "b": false}, {"t": "清楚安排服務內容與合作流程，降低第一次委託的不確定感。", "b": false}]}, "val": {"head": "讓美感變成可以被理解的專業", "items": [{"t": "客戶不只看到「做得漂亮」，也能理解品牌的設計觀點。", "b": false}, {"t": "提前回答合作前常見疑問。", "b": false}, {"t": "讓作品集開始具備篩選理想客戶與承接詢問的功能。", "b": false}]}}
+ {
+  "id": "mova",
+  "cat": "multi",
+  "concept": true,
+  "name": "女性專屬訓練健身 MOVA",
+  "industry": "女性健身",
+  "short": "第一次走進健身房會緊張。網站先回答「我適合嗎」，再介紹課程。",
+  "url": "https://07mova.vercel.app",
+  "hero": "assets/works/mova-hero.webp",
+  "desk": "assets/works/mova-desk.mp4",
+  "mob": "assets/works/mova-mob.mp4",
+  "secs": [
+   {
+    "head": "這類客人常卡在哪",
+    "items": [
+     "怕跟不上、怕被比較，也不知道怎麼開始。",
+     "只放器材和課表，消不掉這些擔心。"
+    ]
+   },
+   {
+    "head": "我們怎麼做",
+    "items": [
+     "先把女生開始運動時常有的擔心說出來。",
+     "介紹教練、訓練方式和空間，讓人還沒去就先熟悉。",
+     "最後再帶到適合的課程和體驗。"
+    ]
+   },
+   {
+    "head": "這樣做，客人看得到什麼",
+    "items": [
+     "這裡適不適合第一次運動的自己。",
+     "第一次去會遇到誰、做些什麼。"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hengzhi",
+  "cat": "multi",
+  "concept": true,
+  "name": "衡知國際智權事務所",
+  "industry": "智慧財產顧問",
+  "short": "專利和商標的名詞很難懂。網站用企業會遇到的問題，帶人找到對的服務。",
+  "url": "https://06hengzi.vercel.app",
+  "hero": "assets/works/hengzhi-hero.webp",
+  "desk": "assets/works/hengzhi-desk.mp4",
+  "mob": "assets/works/hengzhi-mob.mp4",
+  "secs": [
+   {
+    "head": "這類客人常卡在哪",
+    "items": [
+     "知道自己有問題，卻不知道該找哪一項服務。",
+     "滿滿的法律名詞，看不完也看不懂。"
+    ]
+   },
+   {
+    "head": "我們怎麼做",
+    "items": [
+     "先問「你現在遇到什麼事」，再帶到對應的服務。",
+     "把服務分成四類，每一類都用白話說明。",
+     "版面簡單、穩重，看起來就是專業的顧問。"
+    ]
+   },
+   {
+    "head": "這樣做，客人看得到什麼",
+    "items": [
+     "自己的問題，該找哪一項服務。",
+     "不用先懂法律，也能開口詢問。"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vivant",
+  "cat": "one",
+  "concept": false,
+  "name": "自我對話陪伴師薇凡",
+  "industry": "個人成長教練・個人品牌",
+  "short": "「自我對話」聽起來很抽象。先從大家都有過的煩惱說起，再介紹服務。",
+  "url": "https://siolichen.ifreepractice.com/ifa-page/vivant/",
+  "hero": "assets/works/vivant-hero.webp",
+  "desk": "assets/works/vivant-desk.mp4",
+  "mob": "assets/works/vivant-mob.mp4",
+  "secs": [
+   {
+    "head": "原本卡在哪",
+    "items": [
+     "第一次聽到「自我對話」，不知道是什麼，也不知道能幫上什麼忙。",
+     "服務怎麼進行，每次都要從頭解釋。"
+    ]
+   },
+   {
+    "head": "我們怎麼做",
+    "items": [
+     "開頭先談愛情、人際、工作上的煩惱，讓人認出「這就是我」。",
+     "接著說明什麼是自我對話、怎麼進行、適合誰。",
+     "最後才請他預約。"
+    ]
+   },
+   {
+    "head": "現在網站能做什麼",
+    "items": [
+     "第一次來的人，可以自己先看懂服務。",
+     "服務內容、進行方式和適合的人，頁面上都有寫。"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "abula",
+  "cat": "one",
+  "concept": false,
+  "name": "阿布拉旅遊、商務包車",
+  "industry": "包車接送・在地服務",
+  "short": "車子、服務和司機本人，一頁看清楚。常見問題也先回答好了。",
+  "url": "https://www.aburakenji.com",
+  "hero": "assets/works/abula-hero.webp",
+  "desk": "assets/works/abula-desk.mp4",
+  "mob": "assets/works/abula-mob.mp4",
+  "secs": [
+   {
+    "head": "原本卡在哪",
+    "items": [
+     "客人多半靠旅行社和熟客介紹，新客人不認識司機。",
+     "車型和服務內容，每次都要在 LINE 重新說一遍。"
+    ]
+   },
+   {
+    "head": "我們怎麼做",
+    "items": [
+     "把服務、車輛和司機本人放在同一頁。",
+     "用真實的接送情境介紹，讓人先認識開車的人。",
+     "社群、QR Code 和熟客介紹來的人，都看同一個網站。"
+    ]
+   },
+   {
+    "head": "現在網站能做什麼",
+    "items": [
+     "有人詢問時，傳一個網址就能說明。",
+     "還沒見面，客人就先認識阿布拉。"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mori",
+  "cat": "one",
+  "concept": true,
+  "name": "MORI 設計｜人寵共居的室內設計",
+  "industry": "室內設計",
+  "short": "漂亮的照片很多。這一頁多說了一件事：為什麼找他設計。",
+  "url": "https://02mori.vercel.app",
+  "hero": "assets/works/mori-hero.webp",
+  "desk": "assets/works/mori-desk.mp4",
+  "mob": "assets/works/mori-mob.mp4",
+  "secs": [
+   {
+    "head": "這類客人常卡在哪",
+    "items": [
+     "網站像一本作品照片集，看完覺得漂亮，卻不知道跟別家差在哪。",
+     "裝潢花費高，沒弄懂之前不敢開口問。"
+    ]
+   },
+   {
+    "head": "我們怎麼做",
+    "items": [
+     "開頭就說清楚專做「人和寵物一起住」的家。",
+     "每個案例都說明設計的想法，不只放完工照。",
+     "把合作步驟寫出來，第一次裝潢的人也看得懂。"
+    ]
+   },
+   {
+    "head": "這樣做，客人看得到什麼",
+    "items": [
+     "這位設計師擅長什麼、適不適合自己。",
+     "開始合作前，會經過哪些步驟。"
+    ]
+   }
+  ]
+ }
 ];
   icons = { desk: 'M3 4h18v12H3z M8 20h8 M12 16v4', mob: 'M7 2h10v20H7z M11 18h2' };
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, menuOpen: false, loading: true, loaderFade: false, cat: 'all', open: null, mode: 'desk', playing: false, ended: false };
@@ -921,9 +798,9 @@ class Component extends DCLogic {
     if (!this.heroStars) this.heroStars = this.buildHeroStars();
     const w = this.state.w, mobile = w < 960, mo = mobile && this.state.menuOpen, two = w >= 760, wide = w >= 1000;
     const { cat, open, mode, playing, ended } = this.state;
-    const CATS = [['all', '全部'], ['one', '招生頁・銷售頁'], ['multi', '多頁式品牌形象網站']];
-    const GROUPS = [['one', '招生頁・銷售頁', 'LANDING PAGE'], ['multi', '多頁式品牌形象網站', 'BRAND WEBSITE']];
-    const ORDER = ['guokao', 'mova', 'hengzhi', 'mia', 'mori', 'vivant', 'abula'];
+    const CATS = [['all', '全部'], ['multi', '形象網站'], ['one', '一頁式網站']];
+    const GROUPS = [['multi', '形象網站', 'BRAND WEBSITE'], ['one', '一頁式網站', 'LANDING PAGE']];
+    const ORDER = ['guokao', 'mia', 'mova', 'hengzhi', 'vivant', 'abula', 'mori'];
     const openWork = (id) => {
       const wk = this.works.find(x => x.id === id);
       const m = two ? 'desk' : 'mob';
@@ -944,7 +821,7 @@ class Component extends DCLogic {
       list.forEach((x, i) => {
         const isOpen = x.id === open;
         cells.push({ isCard: true, isDetail: false, cardId: 'card-' + x.id, hero: x.hero, objPos: x.id === 'abula' ? 'left center' : (x.id === 'mova' ? 'left top' : 'top center'), alt: x.name + ' 網站首頁畫面', name: x.name, industry: x.industry, short: x.short,
-          open: isOpen, cta: isOpen ? '收合內容' : '查看詳細內容', arrowRot: isOpen ? 'rotate(180deg)' : 'none',
+          open: isOpen, cta: isOpen ? '收起來' : '看怎麼做的', arrowRot: isOpen ? 'rotate(45deg)' : 'none',
           shadow: isOpen ? '8px 8px 0 #EC8A73' : '0 0 0 transparent', lift: isOpen ? 'translateY(-4px)' : 'none',
           toggle: () => (isOpen ? closeWork() : openWork(x.id)) });
         if (i === insertAfter) {
@@ -956,17 +833,17 @@ class Component extends DCLogic {
               bg: sel ? '#1B3A6B' : 'transparent', fg: sel ? '#fff' : '#1B3A6B', op: avail ? 1 : .45, cursor: avail ? 'pointer' : 'not-allowed',
               pick: () => { if (!avail || sel) return; this.stopPlayer(); this.needStart = true; this.setState({ mode: key, playing: false, ended: false }); } };
           };
-          const blocks = [['CHALLENGE', wk.cha, '#1B3A6B'], ['SOLUTION', wk.sol, '#1B3A6B'], ['VALUE', wk.val, '#1B3A6B']].map(([en, b, color]) => ({
-            en, color, head: b.head, items: b.items.map(it => ({ t: it.t, weight: it.b ? 700 : 500, color: it.b ? '#1B3A6B' : '#33476A' })) }));
+          const TAB = ['卡在哪', '怎麼做', '看得到什麼'];
+          const blocks = wk.secs.map((b, bi) => ({ tab: bi === 2 && !wk.concept ? '能做什麼' : TAB[bi], head: b.head, items: b.items.map(t => ({ t })) }));
           const csvTab = this.state.csvTab || 0;
           (two ? cells : after).push({ isCard: false, isDetail: true, d: {
-            name: wk.name, short: wk.short, url: wk.url, chips: [title, ...wk.industry.split(/[・．、]/).filter(Boolean)],
+            name: wk.name, short: wk.short, url: wk.url, concept: !!wk.concept, topGap: wk.concept && !two ? '22px' : '0', chips: [title, ...wk.industry.split(/[・．、]/).filter(Boolean)],
             modes: [mk('desk', '桌機版'), mk('mob', '手機版')],
             isDesk: m === 'desk', isMob: m === 'mob',
             deskSrc: wk.desk, deskPoster: wk.desk.replace('.mp4', '-poster.webp'), deskAlt: wk.name + ' 桌機版網站瀏覽影片',
             mobSrc: wk.mob, mobPoster: wk.mob.replace('.mp4', '-poster.webp'), mobAlt: wk.name + ' 手機版網站瀏覽影片',
             canPlay: true, hasTabs: !two, blocks: two ? blocks : [blocks[csvTab]],
-            tabs: blocks.map((bk, ti) => ({ label: bk.en, sel: ti === csvTab, bg: ti === csvTab ? '#1B3A6B' : 'transparent', fg: ti === csvTab ? '#fff' : '#1B3A6B', pick: () => this.setState({ csvTab: ti }) })) } });
+            tabs: blocks.map((bk, ti) => ({ label: bk.tab, sel: ti === csvTab, bg: ti === csvTab ? '#1B3A6B' : 'transparent', fg: ti === csvTab ? '#fff' : '#1B3A6B', pick: () => this.setState({ csvTab: ti }) })) } });
         }
       });
       const ci = (this.state.car || {})[k] || 0;
