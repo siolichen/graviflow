@@ -11,6 +11,20 @@
 */
 window.GF_POSTS = [
   {
+    slug: 'personal-brand-website-lead-generation',
+    title: '有流量，為什麼還需要網站？國考學姐如何把曝光接成獲客路徑',
+    seoTitle: '有流量，為什麼還需要個人品牌網站？國考學姐實際案例｜引力流域設計',
+    desc: 'Threads 被看了 53 萬次，然後呢？用國考學姐的後台截圖，拆解個人品牌網站如何讓看過的人記得你、相信你，最後找得到你。',
+    excerpt: 'Threads 在 90 天裡被看了 534,811 次，然後呢？這些人看完，去哪裡了？用國考學姐的網站和後台截圖，拆解「看完」到「來找你」中間那段路怎麼鋪。',
+    date: '2026-12-28',
+    category: '網站策略',
+    keywords: '個人品牌網站, 有社群還需要網站嗎, 網站獲客, 講師網站, 銷售漏斗',
+    cover: 'assets/notes/personal-brand-website-lead-generation/cover.webp',
+    ogImage: 'assets/notes/personal-brand-website-lead-generation/cover.jpg',
+    minutes: 6,
+    related: { label: '觀看這個案例', title: '國考學姐官網', text: '想看這條路實際放在網站上的樣子？到作品集看完整案例與網站錄影。', work: 'guokao' }
+  },
+  {
     slug: 'website-positioning-target-audience',
     title: '網站定位怎麼做？先找出現在就可能來詢問的客人',
     seoTitle: '網站定位怎麼做？找出最可能買單的目標客群｜引力流域設計',
