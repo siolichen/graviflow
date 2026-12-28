@@ -417,7 +417,7 @@
           <a href="#home" aria-current="page" style="height: 100%; display: flex; align-items: center; padding: 4px 4px 0; border-bottom: 4px solid #1B3A6B; font-size: 17px; letter-spacing: .06em; color: #1B3A6B; transition: border-color .25s;" style-hover="border-bottom-color:#1B3A6B;color:#1B3A6B">服務方案</a>
           <a href="works.html" style="height: 100%; display: flex; align-items: center; padding: 4px 4px 0; border-bottom: 4px solid {{ navWorks }}; font-size: 17px; letter-spacing: .06em; color: #1B3A6B; transition: border-color .25s;" style-hover="border-bottom-color:#1B3A6B;color:#1B3A6B">作品集</a>
           <a href="notes.html" style="height: 100%; display: flex; align-items: center; padding: 4px 4px 0; border-bottom: 4px solid transparent; font-size: 17px; letter-spacing: .06em; color: #1B3A6B; transition: border-color .25s;" style-hover="border-bottom-color:#1B3A6B;color:#1B3A6B">獲客筆記</a>
-          <a href="#contact" style="background: #1B3A6B; color: #fff; font-size: 17px; letter-spacing: .06em; padding: 12px 26px;" style-hover="background:#EC8A73;color:#fff">免費聊 30 分鐘</a>
+          <a href="consult.html" style="background: #1B3A6B; color: #fff; font-size: 17px; letter-spacing: .06em; padding: 12px 26px;" style-hover="background:#EC8A73;color:#fff">免費聊 30 分鐘</a>
         </nav>
       </sc-if>
       <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
@@ -434,7 +434,7 @@
         <a href="#home" onClick="{{ closeMenu }}" style="font-size: 18px; letter-spacing: .06em; color: #1B3A6B; padding: 16px 4px; border-bottom: 1px solid #D2D4D8;">服務方案</a>
         <a href="works.html" onClick="{{ closeMenu }}" style="font-size: 18px; letter-spacing: .06em; color: #1B3A6B; padding: 16px 4px; border-bottom: 1px solid #D2D4D8;">作品集</a>
         <a href="notes.html" onClick="{{ closeMenu }}" style="font-size: 18px; letter-spacing: .06em; color: #1B3A6B; padding: 16px 4px; border-bottom: 1px solid #D2D4D8;">獲客筆記</a>
-        <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" onClick="{{ closeMenu }}" style="margin-top: 20px; background: #1B3A6B; color: #fff; font-size: 17px; letter-spacing: .06em; padding: 14px 26px; text-align: center;">免費聊 30 分鐘</a>
+        <a href="consult.html" onClick="{{ closeMenu }}" style="margin-top: 20px; background: #1B3A6B; color: #fff; font-size: 17px; letter-spacing: .06em; padding: 14px 26px; text-align: center;">免費聊 30 分鐘</a>
       </nav>
     </sc-if>
     <span aria-hidden="true" style="position: absolute; left: 0; bottom: -1px; width: 100%; height: 3px; overflow: hidden; pointer-events: none;"><span data-prog="" style="display: block; height: 100%; background: #1B3A6B; transform-origin: left; transform: scaleX(0);"></span></span>
@@ -447,7 +447,7 @@
         <p data-hero-kicker="" data-reveal="up" style="margin: 0 0 -14px; font-size: 17px; font-weight: 600; letter-spacing: .1em; color: #EC8A73;">服務方案</p>
         <h1 aria-label="你現在卡在哪裡，就從哪裡開始。" style="font-size: 40px; font-weight: 700; line-height: 1.5; letter-spacing: .04em; color: #fff; margin: 0;"><span aria-hidden="true" style="display: block;"><sc-for list="{{ h1a }}" as="ch" hint-placeholder-count="6"><span data-ch="" style="display: inline-block;">{{ ch }}</span></sc-for></span><span aria-hidden="true" style="display: block;"><sc-for list="{{ h1b }}" as="ch" hint-placeholder-count="11"><span data-ch="" style="display: inline-block;">{{ ch }}</span></sc-for></span></h1>
         <p data-hero-body="" data-seq="p" style="font-size: 17px; line-height: 2.1; letter-spacing: .04em; color: #fff; margin: 0;">先看看哪一種最像你現在需要的。<br>還是不知道怎麼選，聊完再決定。</p>
-        <span data-seq="btn" style="margin-top: 16px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 20px 32px;"><span style="display: inline-flex; animation: gf-pulse 2.4s ease-in-out infinite;"><a href="#contact" style="background: #EC8A73; color: #fff; font-size: 19px; font-weight: 600; letter-spacing: .06em; padding: 12px 32px; box-shadow: 6px 6px 0 #10264A; transition: transform .3s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:scale(1.12)">免費聊 30 分鐘</a></span>
+        <span data-seq="btn" style="margin-top: 16px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 20px 32px;"><span style="display: inline-flex; animation: gf-pulse 2.4s ease-in-out infinite;"><a href="consult.html" style="background: #EC8A73; color: #fff; font-size: 19px; font-weight: 600; letter-spacing: .06em; padding: 12px 32px; box-shadow: 6px 6px 0 #10264A; transition: transform .3s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:scale(1.12)">免費聊 30 分鐘</a></span>
           <a href="#plans" style="color: #fff; font-size: 17px; font-weight: 600; letter-spacing: .06em; padding: 8px 2px; border-bottom: 2px solid #EC8A73;" style-hover="color:#EC8A73">先看方案和價格</a></span>
       </div>
       <div id="hero-art" data-reveal="up" data-delay="200" style="position: relative; padding-top: 70px;">
@@ -479,7 +479,7 @@
         <div data-plan-price=""><b>2 萬 8～3 萬 5</b></div>
         <p data-plan-txt="">我們會先陪你理清楚，這門課在幫誰、為什麼值得報名，再把內容排成一頁。</p>
         <p data-plan-txt="">學生從頭滑到尾，就知道適不適合自己、要怎麼報名。</p>
-        <a data-plan-btn="" href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" aria-label="聊聊一頁式網站">聊聊這個方案</a>
+        <a data-plan-btn="" href="consult.html" aria-label="聊聊一頁式網站">聊聊這個方案</a>
       </article>
       <article data-plan="" data-svc="" data-reveal="zoom" data-delay="200" data-slide="" style="flex: 0 0 86%; scroll-snap-align: center; position: relative;">
         <h3 data-hl="800">形象網站</h3>
@@ -489,7 +489,7 @@
         <div data-plan-price=""><b>5～8 萬</b></div>
         <p data-plan-txt="">我們會從你的經歷和想法開始聊，把你的故事、&#8288;服務和學生說的話，好好放在一起。</p>
         <p data-plan-txt="">也能分享文章、放下載資源，介紹得比一頁式更完整，就像你現在看的這個網站。</p>
-        <a data-plan-btn="" href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" aria-label="聊聊形象網站">聊聊這個方案</a>
+        <a data-plan-btn="" href="consult.html" aria-label="聊聊形象網站">聊聊這個方案</a>
       </article>
       <article data-plan="" data-svc="" data-reveal="zoom" data-delay="400" data-slide="" style="flex: 0 0 86%; scroll-snap-align: center; position: relative;">
         <h3 data-hl="800">課程網站</h3>
@@ -499,7 +499,7 @@
         <div data-plan-price=""><b>聊過後報價</b></div>
         <p data-plan-txt="">從上課平台、購物車到金流，也就是讓學生線上付款的功能，都可以一起規劃。</p>
         <p data-plan-txt="">每個人要的功能不一樣，所以我們先聊過，再給你報價。</p>
-        <a data-plan-btn="" href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" aria-label="聊聊課程網站">聊聊這個方案</a>
+        <a data-plan-btn="" href="consult.html" aria-label="聊聊課程網站">聊聊這個方案</a>
       </article>
     </div>
     <sc-if value="{{ svcPrev }}" hint-placeholder-val="{{ false }}">
@@ -610,8 +610,8 @@
       <div data-talk-astro="" aria-hidden="true" style="position: absolute; right: 24px; top: -104px; width: 210px; pointer-events: none; z-index: 2; animation: gf-float-rev 7.5s ease-in-out infinite;"><img src="assets/astro-navy.webp" alt="" style="width: 100%; height: auto; display: block; transform: scaleX(-1);"></div>
       <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 24px; color: #fff;">
         <h2 style="font-size: 30px; font-weight: 700; line-height: 1.6; letter-spacing: .04em; margin: 0;">不用先選好，<br>帶著你的問題來聊就好。</h2>
-        <p style="font-size: 17px; line-height: 2; letter-spacing: .02em; margin: 0;">把網站、IG 或招生貼文傳來，<br>我們先看過，再約時間聊。</p>
-        <span style="margin-top: 12px;"><span style="display: inline-flex; animation: gf-pulse 2.4s ease-in-out infinite;"><a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" style="background: #EC8A73; color: #fff; font-size: 19px; font-weight: 600; letter-spacing: .06em; padding: 12px 32px; box-shadow: 6px 6px 0 #10264A; transition: transform .3s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:scale(1.12)">加 LINE，約 30 分鐘</a></span></span>
+        <p style="font-size: 17px; line-height: 2; letter-spacing: .02em; margin: 0;">選一個方便的時間，留下網站或 IG，<br>我們先看過，再跟你聊。</p>
+        <span style="margin-top: 12px;"><span style="display: inline-flex; animation: gf-pulse 2.4s ease-in-out infinite;"><a href="consult.html" style="background: #EC8A73; color: #fff; font-size: 19px; font-weight: 600; letter-spacing: .06em; padding: 12px 32px; box-shadow: 6px 6px 0 #10264A; transition: transform .3s cubic-bezier(.2,.8,.2,1);" style-hover="color:#fff;transform:scale(1.12)">免費聊 30 分鐘</a></span></span>
         <p style="font-size: 15px; line-height: 1.8; letter-spacing: .04em; margin: 4px 0 0;">聊完覺得還不用做，也沒關係。</p>
       </div>
       <div style="background: #E4E4E4; padding: 36px 32px;">
@@ -638,6 +638,9 @@
           </a>
           <a href="https://www.threads.net/@graviflow" target="_blank" rel="noopener" aria-label="Threads @graviflow" style="width: 40px; height: 40px; border-radius: 11px; background: #000; display: flex; align-items: center; justify-content: center; color: #fff; transition: transform .2s;" style-hover="color:#fff;transform:scale(1.1)">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M16.2 11.3c-.3-2.6-1.9-3.9-4.1-3.9-1.6 0-2.9.7-3.6 2"></path><path d="M16.3 11.2c-3.3-.8-6.6.1-6.4 2.4.2 2 3.4 2.4 4.9.9 1.2-1.2 1.4-3.2 1.3-4.6"></path><path d="M19.5 8.2C18.4 4.9 15.7 3 12 3 6.9 3 4 6.6 4 12s2.9 9 8 9c3.4 0 6-1.6 6.9-4.2.8-2.4-.4-4.6-2.6-5.6"></path></svg>
+          </a>
+          <a href="https://line.me/R/ti/p/@173lrrhc" target="_blank" rel="noopener" aria-label="LINE 官方帳號 @173lrrhc" style="width: 40px; height: 40px; border-radius: 11px; background: #06C755; display: flex; align-items: center; justify-content: center; color: #fff; transition: transform .2s;" style-hover="color:#fff;transform:scale(1.1)">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 4c5 0 9 3.100 9 7 0 2.700-3.400 6-8.200 9.300-.6.400-1 .1-.9-.5l.200-1.800C7 18 3 15 3 11c0-3.900 4-7 9-7z"></path><path d="M8.500 11h.01M12 11h.01M15.500 11h.01" stroke-linecap="round" stroke-width="2.400"></path></svg>
           </a>
         </div>
         <span></span>
