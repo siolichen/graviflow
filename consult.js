@@ -2,7 +2,7 @@
    GF_CONSULT_API 填 Google Apps Script 部署後的網址（/exec 結尾）。
    還沒填時：本機預覽用示範時間；正式網站改請客人加 LINE，不會假裝約成功。 */
 (function () {
-  var GF_CONSULT_API = '';
+  var GF_CONSULT_API = 'https://script.google.com/macros/s/AKfycbzvKsVbBb23X0Wab737vkJPa81TtEQNrIktiJj5i0YB1F3QbQ27WbD2loyWg9kE9hqffA/exec';
 
   var LINE_ID = '@173lrrhc';
   var LINE_ADD = 'https://line.me/R/ti/p/' + LINE_ID;
@@ -20,11 +20,10 @@
   }
   function whenText(iso) { return dayText(iso) + iso.slice(11, 16); }
 
+  /* 只給本機預覽用；正式的時段在 consult-backend/Code.gs */
   function demoSlots() {
-    var hours = { 1: ['10:00', '10:45', '11:30'], 2: ['19:30', '20:15'], 3: ['14:00', '14:45', '15:30'], 6: ['14:00', '14:45', '15:30'], 0: ['14:00', '14:45', '15:30'] };
-    var out = [], base = Date.now() + 8 * 36e5;
-    for (var i = 2; i <= 14; i++) {
-      var d = new Date(base + i * 864e5);
+    var pm = ['14:00', '15:00', '16:00'], hours = { 1: ['09:00', '10:00', '11:00'], 2: ['20:00', '21:00'], 3: pm, 6: pm, 0: pm }, out = [];
+    for (var d = new Date('2027-01-04T00:00:00Z'); d <= new Date('2027-01-17T00:00:00Z'); d = new Date(+d + 864e5)) {
       (hours[d.getUTCDay()] || []).forEach(function (t) { out.push(d.toISOString().slice(0, 10) + 'T' + t + ':00+08:00'); });
     }
     return out;
@@ -70,7 +69,7 @@
     }
     var days = [], map = {};
     slots.forEach(function (s) { var d = s.slice(0, 10); if (!map[d]) { map[d] = []; days.push(d); } map[d].push(s); });
-    var html = days.length ? '' : '<p class="gf-c-wait">這兩週的時間都約滿了，你可以在下面寫方便的時間。</p>';
+    var html = days.length ? '' : '<p class="gf-c-wait">目前沒有可以直接選的時間。點下面的按鈕，寫下你方便的時間，我會回信跟你約。</p>';
     (showAll ? days : days.slice(0, FIRST_DAYS)).forEach(function (d) {
       html += '<div class="gf-c-day"><span>' + dayText(d) + '</span><div>' + map[d].map(function (s) {
         return '<button type="button" class="gf-c-slot" data-slot="' + esc(s) + '" aria-pressed="' + (picked === s) + '" aria-label="' + esc(whenText(s)) + '">' + s.slice(11, 16) + '</button>';
@@ -134,8 +133,8 @@
     var phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     var line = phone ? 'https://line.me/R/oaMessage/' + encodeURIComponent(LINE_ID) + '/?' + encodeURIComponent(msg) : LINE_ADD;
     var mail = r.mailed === false
-      ? '不過確認信沒有寄成功，請加 LINE 找我，我把會議連結傳給你。'
-      : '確認信已經寄到 ' + esc(d.email) + (booked ? '，裡面有時間和會議連結。' : '。') + '沒看到的話，先找一下垃圾信件。';
+      ? '不過確認信沒有寄成功，請加 LINE 找我，我把時間和會議連結傳給你。'
+      : '確認信已經寄到 ' + esc(d.email) + (booked ? (r.link ? '，裡面有時間和會議連結。' : '。會議連結我會在諮詢前寄給你。') : '。') + '沒看到的話，先找一下垃圾信件。';
     root.innerHTML = '<div class="gf-c-done" tabindex="-1">' +
       '<p class="gf-c-tag">' + (booked ? '約好了' : '收到了') + '</p>' +
       '<h2>' + (booked ? when + ' 見' : '我會回信跟你約時間') + '</h2>' +
