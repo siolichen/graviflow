@@ -8,7 +8,7 @@
   var LINE_ADD = 'https://line.me/R/ti/p/' + LINE_ID;
   var isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var DEMO = !GF_CONSULT_API && isLocal;
-  var FIRST_DAYS = 5;
+  var FIRST_DAYS = 3;
   var root, slots = [], picked = '', showAll = false, sending = false;
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -60,6 +60,7 @@
       '</form>';
   }
 
+  var otherText = ''; /* 重畫時間時，保留對方已經寫的字 */
   function drawTimes(state) {
     var box = $('[data-times]'); if (!box) return;
     if (state === 'loading') { box.innerHTML = '<p class="gf-c-wait">正在找可以約的時間…</p>'; return; }
@@ -69,17 +70,19 @@
     }
     var days = [], map = {};
     slots.forEach(function (s) { var d = s.slice(0, 10); if (!map[d]) { map[d] = []; days.push(d); } map[d].push(s); });
-    var html = days.length ? '' : '<p class="gf-c-wait">目前沒有可以直接選的時間。點下面的按鈕，寫下你方便的時間，我會回信跟你約。</p>';
+    var html = days.length ? '' : '<p class="gf-c-wait">目前沒有可以直接選的時間。點下面的按鈕，寫下你方便的時間，我會主動聯絡你。</p>';
     (showAll ? days : days.slice(0, FIRST_DAYS)).forEach(function (d) {
       html += '<div class="gf-c-day"><span>' + dayText(d) + '</span><div>' + map[d].map(function (s) {
         return '<button type="button" class="gf-c-slot" data-slot="' + esc(s) + '" aria-pressed="' + (picked === s) + '" aria-label="' + esc(whenText(s)) + '">' + s.slice(11, 16) + '</button>';
       }).join('') + '</div></div>';
     });
-    if (!showAll && days.length > FIRST_DAYS) html += '<button type="button" class="gf-c-link" data-more>看更多日期</button>';
-    html += '<button type="button" class="gf-c-slot gf-c-other" data-slot="other" aria-pressed="' + (picked === 'other') + '">這些時間都不方便</button>';
-    if (picked === 'other') html += '<div class="gf-c-field gf-c-otherbox"><label for="c-other">寫下你可以的時間</label><input id="c-other" name="other" type="text" maxlength="200" placeholder="例如：平日晚上 8 點後"></div>';
+    html += '<div class="gf-c-more">' + (!showAll && days.length > FIRST_DAYS ? '<button type="button" class="gf-c-link" data-more>看更多日期</button>' : '') +
+      '<button type="button" class="gf-c-link gf-c-other" data-slot="other" aria-pressed="' + (picked === 'other') + '">這些時間都不方便</button></div>';
+    if (picked === 'other') html += '<div class="gf-c-field gf-c-otherbox"><label for="c-other">方便的時間，或其他想說的話</label><textarea id="c-other" name="other" rows="4" maxlength="500" aria-describedby="c-other-note" placeholder="例如：平日晚上 8 點後都可以，或想先用 LINE 聊"></textarea><p class="gf-c-note" id="c-other-note">送出後，我會主動聯絡你。</p></div>';
+    var old = $('#c-other'); if (old) otherText = old.value;
     box.innerHTML = html;
-    var b = $('button.gf-c-submit'); if (b && !sending) b.textContent = picked === 'other' ? '送出，等你回信' : '就約這個時間';
+    var now = $('#c-other'); if (now) now.value = otherText;
+    var b = $('button.gf-c-submit'); if (b && !sending) b.textContent = picked === 'other' ? '送出，請 Oli 聯絡我' : '就約這個時間';
   }
 
   function load() {
@@ -106,7 +109,7 @@
       email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email) ? '' : '這個 Email 好像不完整，再看一下',
       work: d.work ? '' : '簡單寫一句就好',
       need: d.need ? '' : '想到什麼就寫什麼，一句也可以',
-      slot: !d.slot ? '選一個時間，或點「這些時間都不方便」' : (d.slot === 'other' && !d.other ? '寫下你可以的時間' : '')
+      slot: !d.slot ? '選一個時間，或點「這些時間都不方便」' : (d.slot === 'other' && !d.other ? '寫下方便的時間，或想跟我說的話' : '')
     };
     var first = '';
     Object.keys(bad).forEach(function (k) { err(k, bad[k]); if (bad[k] && !first) first = k; });
@@ -123,7 +126,7 @@
       err('form', '沒有收到回應。先看一下信箱有沒有確認信，沒有的話再送一次，或加 LINE 找我。');
     }).finally(function () {
       sending = false; var x = $('button.gf-c-submit');
-      if (x) { x.disabled = false; x.textContent = picked === 'other' ? '送出，等你回信' : '就約這個時間'; }
+      if (x) { x.disabled = false; x.textContent = picked === 'other' ? '送出，請 Oli 聯絡我' : '就約這個時間'; }
     });
   }
 
@@ -133,13 +136,13 @@
     var phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     var line = phone ? 'https://line.me/R/oaMessage/' + encodeURIComponent(LINE_ID) + '/?' + encodeURIComponent(msg) : LINE_ADD;
     var mail = r.mailed === false
-      ? '不過確認信沒有寄成功，請加 LINE 找我，我把時間和會議連結傳給你。'
+      ? (booked ? '不過確認信沒有寄成功，請加 LINE 找我，我把時間和會議連結傳給你。' : '不過確認信沒有寄成功，請加 LINE 找我，我們直接約時間。')
       : '確認信已經寄到 ' + esc(d.email) + (booked ? (r.link ? '，裡面有時間和會議連結。' : '。會議連結我會在諮詢前寄給你。') : '。') + '沒看到的話，先找一下垃圾信件。';
     root.innerHTML = '<div class="gf-c-done" tabindex="-1">' +
       '<p class="gf-c-tag">' + (booked ? '約好了' : '收到了') + '</p>' +
-      '<h2>' + (booked ? when + ' 見' : '我會回信跟你約時間') + '</h2>' +
+      '<h2>' + (booked ? when + ' 見' : '我會主動聯絡你') + '</h2>' +
       '<p>' + mail + '</p>' +
-      '<div class="gf-c-line"><h3>最後一步：加 LINE</h3><p>臨時要改時間，或想先傳資料給我看，用 LINE 最快。加入後，把這句話傳給我，我就知道是你：</p>' +
+      '<div class="gf-c-line"><h3>最後一步：加 LINE</h3><p>' + (booked ? '臨時要改時間，或想先傳資料給我看，用 LINE 最快。' : '用 LINE 約時間最快。') + '加入後，把這句話傳給我，我就知道是你：</p>' +
       '<p class="gf-c-msg">' + esc(msg) + '</p>' +
       '<a class="gf-c-submit" href="' + esc(line) + '" target="_blank" rel="noopener">加 LINE</a>' +
       (phone ? '<p class="gf-c-note">沒有反應的話，點這裡<a href="' + LINE_ADD + '" target="_blank" rel="noopener">加好友</a>。</p>' : '') +

@@ -125,14 +125,15 @@
   .gf-c-times { scroll-margin-top: 90px; border: 0; border-top: 1px solid #C2C4C8; margin: 0; padding: 0; min-width: 0; }
   .gf-c-times legend { float: left; width: 100%; padding-top: 22px; }
   .gf-c-times legend + div { clear: both; }
-  .gf-c-day { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #D2D4D8; }
+  .gf-c-day { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; padding: 4px 0; }
   .gf-c-day > span { font-size: 16px; font-weight: 600; white-space: nowrap; }
   .gf-c-day > div { display: flex; flex-wrap: wrap; gap: 8px; }
-  .gf-c-slot { font: inherit; font-size: 16px; font-weight: 600; line-height: 1; color: #1B3A6B; background: #fff; border: 1px solid #1B3A6B; border-radius: 0; min-height: 44px; min-width: 78px; padding: 0 14px; cursor: pointer; transition: background .2s, color .2s; }
+  .gf-c-slot { font: inherit; font-size: 16px; font-weight: 600; line-height: 1; color: #1B3A6B; background: #fff; border: 1px solid #1B3A6B; border-radius: 0; min-height: 40px; min-width: 74px; padding: 0 12px; cursor: pointer; transition: background .2s, color .2s; }
   .gf-c-slot:hover { background: #DCE2EC; }
   .gf-c-slot[aria-pressed="true"] { background: #1B3A6B; color: #fff; }
-  .gf-c-other { display: block; margin: 16px 0 0; }
-  .gf-c-otherbox { margin: 18px 0 0; }
+  .gf-c-more { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 6px 0 0; }
+  .gf-c-other[aria-pressed="true"] { font-weight: 700; }
+  .gf-c-otherbox { margin: 10px 0 0; }
   .gf-c-link { font: inherit; font-size: 16px; color: #1B3A6B; background: none; border: 0; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .gf-c-wait { font-size: 16px; line-height: 1.9; color: #33476A; margin: 6px 0 0; }
   .gf-c-wait .gf-c-link { padding: 0; }
@@ -160,7 +161,7 @@
     .gf-c-astro { display: none; }
     .gf-c-card { padding: 26px 20px; box-shadow: 6px 6px 0 #EC8A73; }
   }
-  @media (max-width: 420px) { .gf-c-day { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+  @media (max-width: 420px) { .gf-c-day { grid-template-columns: 76px minmax(0, 1fr); gap: 6px; } .gf-c-day > div { gap: 6px; } .gf-c-slot { min-width: 0; padding: 0 9px; } }
   @media (prefers-reduced-motion: reduce) { .gf-c-astro { animation: none; } }
 </style>
 </helmet>
