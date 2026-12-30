@@ -50,7 +50,7 @@
       '<div class="gf-c-field"><label for="c-email">Email <small>確認信和會議連結會寄到這裡</small></label><input id="c-email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="你常用的信箱"><p class="gf-c-err" data-err="email"></p></div>' +
       '<div class="gf-c-field"><label for="c-work">你教什麼，或提供什麼服務？</label><input id="c-work" name="work" type="text" maxlength="200" placeholder="一句話就好"><p class="gf-c-err" data-err="work"></p></div>' +
       '<div class="gf-c-field"><label for="c-url">你的網站或社群網址 <small>選填</small></label><input id="c-url" name="url" type="text" maxlength="300" inputmode="url" autocapitalize="off" placeholder="貼一個你最常更新的"></div>' +
-      '<div class="gf-c-field"><label for="c-need">現在最想解決什麼？</label><textarea id="c-need" name="need" rows="4" maxlength="1500" placeholder="例如：學生人數一直差不多、進階課沒什麼人報、想做網站但不知道從哪開始"></textarea><p class="gf-c-err" data-err="need"></p></div>' +
+      '<div class="gf-c-field"><label for="c-need">現在最想解決什麼？</label><textarea id="c-need" name="need" rows="4" maxlength="1500" placeholder="例如：來詢問的人一直差不多、進階課沒什麼人報、想做網站但不知道從哪開始"></textarea><p class="gf-c-err" data-err="need"></p></div>' +
       '<div class="gf-c-trap" aria-hidden="true"><label>請留空<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>' +
       '<fieldset class="gf-c-times"><legend>選一個方便的時間 <small>台灣時間，線上聊 30 分鐘</small></legend><div data-times aria-live="polite"></div><p class="gf-c-err" data-err="slot"></p></fieldset>' +
       '<label class="gf-c-check"><input name="news" type="checkbox"><span>我也想收到 Oli 的電子報</span></label>' +
