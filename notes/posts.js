@@ -18,7 +18,7 @@ window.GF_POSTS = [
     excerpt: '貼文很多人看，然後呢？這些人看完，去哪裡了？用國考學姐的網站，拆解「看完」到「來找你」中間那段路怎麼鋪。',
     date: '2026-12-28',
     category: '網站策略',
-    keywords: '個人品牌網站, 有社群還需要網站嗎, 網站獲客, 講師網站, 銷售漏斗',
+    keywords: '個人品牌網站, 有社群還需要網站嗎, 網站獲客, 行銷設計, 銷售漏斗',
     cover: 'assets/notes/personal-brand-website-lead-generation/cover.webp',
     ogImage: 'assets/notes/personal-brand-website-lead-generation/cover.jpg',
     minutes: 6,
