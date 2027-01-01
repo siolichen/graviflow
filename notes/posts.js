@@ -18,11 +18,11 @@ window.GF_POSTS = [
     excerpt: '貼文很多人看，然後呢？這些人看完，去哪裡了？用國考學姐的網站，拆解「看完」到「來找你」中間那段路怎麼鋪。',
     date: '2026-12-28',
     category: '網站策略',
-    keywords: '個人品牌網站, 有社群還需要網站嗎, 網站獲客, 行銷設計, 銷售漏斗',
+    keywords: '個人品牌網站, 有社群還需要網站嗎, 網站獲客, 網站文案, 銷售漏斗',
     cover: 'assets/notes/personal-brand-website-lead-generation/cover.webp',
     ogImage: 'assets/notes/personal-brand-website-lead-generation/cover.jpg',
     minutes: 6,
-    related: { label: '觀看這個案例', title: '國考學姐官網', text: '想看這條路實際放在網站上的樣子？到作品集看完整案例與網站錄影。', work: 'guokao' }
+    related: { label: '觀看這個案例', title: '國考學姐官網', text: '想看這條路實際放在網站上的樣子？到案例頁看完整介紹與網站錄影。', work: 'guokao' }
   },
   {
     slug: 'website-positioning-target-audience',
@@ -36,6 +36,6 @@ window.GF_POSTS = [
     cover: 'assets/notes/website-positioning-target-audience/hero-v2.webp',
     ogImage: 'assets/notes/website-positioning-target-audience/cover.jpg',
     minutes: 7,
-    related: { label: '觀看這個案例', title: '阿布拉包車接送官網', text: '想看第二版文案實際放在網站上的樣子？到作品集看完整案例與網站錄影。', work: 'abula' }
+    related: { label: '觀看這個案例', title: '阿布拉包車接送官網', text: '想看第二版文案實際放在網站上的樣子？到案例頁看完整介紹與網站錄影。', work: 'abula' }
   }
 ];
