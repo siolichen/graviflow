@@ -228,6 +228,7 @@ class Component extends DCLogic {
   }
   buildList() {
     const h = React.createElement, cat = this.state.cat, posts = (window.GF_POSTS || []).filter(p => cat === 'all' || (p.industry || []).includes(cat)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    if (posts.length > 1 && posts[0].notFirst) posts.splice(1, 0, posts.shift());
     if (!posts.length) return h('p', { style: { textAlign: 'center', color: '#33476A' } }, '文章準備中，敬請期待。');
     return posts.map(p => h('a', { key: p.slug, href: this.postHref(p.slug), className: 'gf-note-card' },
       h('div', { className: 'gf-note-img' }, h('img', { src: p.cover, alt: p.title, loading: 'lazy', width: 1440, height: 960 })),

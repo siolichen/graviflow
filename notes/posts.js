@@ -8,6 +8,7 @@
    industry  行業代號，可放不只一個；列表頁的行業按鈕用它篩選，代號見檔案最下面的 GF_NOTE_CATS
    cover     列表封面圖；ogImage 分享圖
    minutes   閱讀時間（分鐘）
+   notFirst  設成 true，這篇在任何分類都不會排在第一篇（排到第二篇）
    related   文末按鈕：label 按鈕文字、title/text 說明、work 作品集案例 id
 */
 window.GF_POSTS = [
@@ -20,6 +21,7 @@ window.GF_POSTS = [
     date: '2027-01-02',
     category: '網站策略',
     industry: ['edu', 'mind', 'craft', 'fit'],
+    notFirst: true,
     keywords: '一頁式網站, 形象網站, 形象網站設計, 個人網站, 課程網站',
     cover: 'assets/notes/one-page-or-brand-website/cover.webp',
     ogImage: 'assets/notes/one-page-or-brand-website/cover.jpg',
