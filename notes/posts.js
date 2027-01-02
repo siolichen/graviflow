@@ -23,6 +23,21 @@ window.GF_POSTS = [
     keywords: '身心靈老師, 身心靈工作者, 網站內容, 網站架構, 網站文案',
     cover: 'assets/notes/spiritual-teacher-website/cover.webp',
     ogImage: 'assets/notes/spiritual-teacher-website/cover.jpg',
+    minutes: 7,
+    related: { kicker: '延伸閱讀', label: '閱讀這一篇', title: '身心靈服務的價格要不要寫出來？', text: '想把價格放上網站，又怕把人嚇跑？看看價格旁邊要寫哪五件事。', href: 'notes/spiritual-service-pricing' }
+  },
+  {
+    slug: 'spiritual-service-pricing',
+    title: '身心靈服務的價格要不要寫出來？怎麼寫，才不會把人嚇跑？',
+    seoTitle: '身心靈創業，服務價格要寫出來嗎？怎麼寫才不會把人嚇跑｜引力流域設計',
+    desc: '剛開始身心靈創業，價格要公開還是請人私訊？用頌缽示範價格旁邊要放的 5 件事、價格不固定怎麼寫、有人問費用怎麼回，還有退費規則要注意什麼。',
+    excerpt: '「請問費用怎麼算？」你打了一大段，他已讀，然後就沒有了。價格要不要放在網站上？旁邊寫哪五件事，別人看到數字時，心裡才有底？',
+    date: '2027-01-02',
+    category: '網站內容',
+    industry: ['mind'],
+    keywords: '身心靈創業, 身心靈老師, 身心靈工作者, 網站內容, 網站文案',
+    cover: 'assets/notes/spiritual-service-pricing/cover.webp',
+    ogImage: 'assets/notes/spiritual-service-pricing/cover.jpg',
     minutes: 7
   },
   {

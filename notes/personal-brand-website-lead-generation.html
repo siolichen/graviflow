@@ -246,7 +246,7 @@
       {{ bodyEl }}
       <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ true }}">
         <div class="gf-post-cta">
-          <p style="font-size: 14px; letter-spacing: .3em; color: #EC8A73; margin: 0;">本文案例</p>
+          <p style="font-size: 14px; letter-spacing: .3em; color: #EC8A73; margin: 0;">{{ relKicker }}</p>
           <h3 style="font-size: 22px; font-weight: 700; letter-spacing: .06em; margin: 0;">{{ relTitle }}</h3>
           <p style="font-size: 15px; line-height: 1.9; color: #33476A; margin: 0 0 10px; max-width: 520px;">{{ relText }}</p>
           <a href="{{ relHref }}" onClick="{{ relClick }}" class="gf-btn gf-btn-main">{{ relLabel }}</a>
@@ -464,7 +464,7 @@ class Component extends DCLogic {
       dateText: post ? this.fmtDate(post.date) + (post.minutes ? '・閱讀約 ' + post.minutes + ' 分鐘' : '') : '',
       bodyEl,
       hasRelated: !!(rel && !this.state.missing),
-      relTitle: rel ? rel.title : '', relText: rel ? rel.text : '', relLabel: rel ? rel.label : '',
+      relKicker: rel ? (rel.kicker || '本文案例') : '', relTitle: rel ? rel.title : '', relText: rel ? rel.text : '', relLabel: rel ? rel.label : '',
       relHref: rel ? (rel.href || ('works.html#work-' + rel.work)) : '#',
       relClick: () => { if (!rel || !rel.work) return; const v = JSON.stringify({ id: rel.work, t: Date.now() }); try { sessionStorage.setItem('gf-open-work', v); } catch (e) {} try { localStorage.setItem('gf-open-work', v); } catch (e) {} }
     };
