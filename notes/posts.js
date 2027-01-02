@@ -4,12 +4,27 @@
    seoTitle  搜尋結果標題（<title>）
    desc      Meta description，也當列表摘要
    date      發布日期 YYYY-MM-DD
-   category  分類（目前只顯示用）
+   category  分類標籤（只顯示用）
+   industry  行業代號，可放不只一個；列表頁的行業按鈕用它篩選，代號見檔案最下面的 GF_NOTE_CATS
    cover     列表封面圖；ogImage 分享圖
    minutes   閱讀時間（分鐘）
    related   文末按鈕：label 按鈕文字、title/text 說明、work 作品集案例 id
 */
 window.GF_POSTS = [
+  {
+    slug: 'spiritual-teacher-website',
+    title: '身心靈老師的網站要放什麼？服務很抽象，也能讓人看懂',
+    seoTitle: '身心靈老師的網站要放什麼？6 個內容讓人看懂你｜引力流域設計',
+    desc: '身心靈服務看不到、摸不到，網站內容怎麼寫別人才看得懂？用塔羅、頌缽示範文案改寫，整理身心靈老師和身心靈工作者的網站該放的 6 個內容，還有要小心的療效用字。',
+    excerpt: '半夜一點，她點進一位老師的頁面，句子很美，可是看不懂，就關掉了。身心靈的服務很抽象，網站要放哪些內容，才能讓第一次來的人看懂、相信你？',
+    date: '2027-01-02',
+    category: '網站內容',
+    industry: ['mind'],
+    keywords: '身心靈老師, 身心靈工作者, 網站內容, 網站架構, 網站文案',
+    cover: 'assets/notes/spiritual-teacher-website/cover.webp',
+    ogImage: 'assets/notes/spiritual-teacher-website/cover.jpg',
+    minutes: 7
+  },
   {
     slug: 'personal-brand-website-lead-generation',
     title: '有流量，為什麼還需要網站？用國考學姐的網站，看怎麼接住看過你的人',
@@ -18,6 +33,7 @@ window.GF_POSTS = [
     excerpt: '貼文很多人看，然後呢？這些人看完，去哪裡了？用國考學姐的網站，拆解「看完」到「來找你」中間那段路怎麼鋪。',
     date: '2026-12-28',
     category: '網站策略',
+    industry: ['edu'],
     keywords: '個人品牌網站, 有社群還需要網站嗎, 網站獲客, 網站文案, 銷售漏斗',
     cover: 'assets/notes/personal-brand-website-lead-generation/cover.webp',
     ogImage: 'assets/notes/personal-brand-website-lead-generation/cover.jpg',
@@ -32,6 +48,7 @@ window.GF_POSTS = [
     excerpt: '「想在車上休息一下。」開車的人和坐在後座的人都會這樣說，想聽的答案卻不一樣。用阿布拉包車網站的兩版文案，聊聊你的網站到底要先寫給誰看。',
     date: '2026-12-06',
     category: '網站策略',
+    industry: ['life'],
     keywords: '網站定位, 目標客群, 網站文案, 網站獲客',
     cover: 'assets/notes/website-positioning-target-audience/hero-v2.webp',
     ogImage: 'assets/notes/website-positioning-target-audience/cover.jpg',
@@ -39,3 +56,6 @@ window.GF_POSTS = [
     related: { label: '觀看這個案例', title: '阿布拉包車接送官網', text: '想看第二版文案實際放在網站上的樣子？到案例頁看完整介紹與網站錄影。', work: 'abula' }
   }
 ];
+
+/* 列表頁的行業按鈕（跟案例頁同一組名稱）；沒有文章的行業不會顯示。直接打開某一類：/notes#mind */
+window.GF_NOTE_CATS = [['edu', '教育職涯'], ['mind', '身心靈'], ['fit', '健康健身'], ['biz', '商業法律'], ['design', '設計'], ['life', '生活服務']];

@@ -99,6 +99,11 @@
   .gf-note-tag { background: #1B3A6B; color: #fff; padding: 3px 10px; letter-spacing: .1em; }
   .gf-note-card h2 { font-size: 22px; line-height: 1.55; letter-spacing: .04em; font-weight: 700; margin: 0; }
   .gf-note-card p { font-size: 15px; line-height: 1.9; color: #33476A; margin: 0; }
+  .gf-note-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .gf-note-tabs button { all: unset; cursor: pointer; padding: 10px 22px; font-size: 16px; letter-spacing: .06em; border: 2px solid #1B3A6B; color: #1B3A6B; white-space: nowrap; transition: background .25s, color .25s; }
+  .gf-note-tabs button[aria-pressed="true"] { background: #1B3A6B; color: #fff; }
+  .gf-note-tabs button:focus-visible { outline: 3px solid #EC8A73; outline-offset: 2px; }
+  @media (max-width: 759px) { .gf-note-tabs { gap: 8px; } .gf-note-tabs button { padding: 8px 14px; font-size: 15px; } }
   .gf-note-more { margin-top: 6px; font-size: 15px; letter-spacing: .1em; color: #EC8A73; display: inline-flex; align-items: center; gap: 8px; }
   @media (max-width: 759px) { .gf-br { display: none; } }
   @media (min-width: 860px) {
@@ -171,6 +176,7 @@
 
   <section style="position: relative; z-index: 6; padding: 20px 24px 130px;">
     <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px;">
+      {{ noteTabs }}
       {{ postList }}
     </div>
   </section>
@@ -208,13 +214,20 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"starCount":{"editor":"range","default":120,"min":40,"max":320,"step":10,"tsType":"number","section":"星星"}}'>
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, menuOpen: false, loading: true, loaderFade: false };
-  componentDidMount() { this.baseMount(); }
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, menuOpen: false, loading: true, loaderFade: false, cat: this.hashCat() };
+  componentDidMount() { this.baseMount(); this.onCatHash = () => this.setState({ cat: this.hashCat() }); window.addEventListener('hashchange', this.onCatHash); }
+  noteCats() { const ps = window.GF_POSTS || []; return (window.GF_NOTE_CATS || []).filter(([k]) => ps.some(p => (p.industry || []).includes(k))); }
+  hashCat() { const k = (window.location.hash || '').slice(1); return this.noteCats().some(c => c[0] === k) ? k : 'all'; }
+  pickCat(k) { this.setState({ cat: k }); try { history.replaceState(null, '', window.location.pathname + window.location.search + (k === 'all' ? '' : '#' + k)); } catch (e) {} }
+  buildTabs() {
+    const h = React.createElement;
+    return h('div', { className: 'gf-note-tabs', role: 'group', 'aria-label': '依行業看文章' }, [['all', '全部'], ...this.noteCats()].map(([k, t]) => h('button', { key: k, type: 'button', 'aria-pressed': this.state.cat === k, onClick: () => this.pickCat(k) }, t)));
+  }
   renderVals() {
-    return { ...this.starsAndMenu(), postList: this.buildList() };
+    return { ...this.starsAndMenu(), noteTabs: this.buildTabs(), postList: this.buildList() };
   }
   buildList() {
-    const h = React.createElement, posts = (window.GF_POSTS || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const h = React.createElement, cat = this.state.cat, posts = (window.GF_POSTS || []).filter(p => cat === 'all' || (p.industry || []).includes(cat)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
     if (!posts.length) return h('p', { style: { textAlign: 'center', color: '#33476A' } }, '文章準備中，敬請期待。');
     return posts.map(p => h('a', { key: p.slug, href: this.postHref(p.slug), className: 'gf-note-card' },
       h('div', { className: 'gf-note-img' }, h('img', { src: p.cover, alt: p.title, loading: 'lazy', width: 1440, height: 960 })),
