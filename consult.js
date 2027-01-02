@@ -131,22 +131,18 @@
   }
 
   function done(d, r) {
-    var booked = r.mode === 'booked', when = booked ? whenText(r.slot) : '';
-    var msg = '嗨 Oli，我是' + d.name + '，' + (booked ? '約了 ' + when + '。' : '剛剛填了諮詢表。');
-    var phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    var line = phone ? 'https://line.me/R/oaMessage/' + encodeURIComponent(LINE_ID) + '/?' + encodeURIComponent(msg) : LINE_ADD;
-    var mail = r.mailed === false
-      ? (booked ? '不過確認信沒有寄成功，請到 LINE 找我，我把時間和會議連結傳給你。' : '不過確認信沒有寄成功，請到 LINE 找我，我們直接約時間。')
+    var booked = r.mode === 'booked', when = booked ? whenText(r.slot) : '', failed = r.mailed === false;
+    var line = '<a href="' + LINE_ADD + '" target="_blank" rel="noopener">LINE</a>';
+    /* 信有寄到就不用再回 LINE；只有確認信沒寄成功，才請對方到 LINE 找我 */
+    var mail = failed
+      ? '不過確認信沒有寄成功，請到 ' + line + ' 跟我說一聲，' + (booked ? '我把會議連結傳給你。' : '我們直接約時間。')
       : '確認信已經寄到 ' + esc(d.email) + (booked ? (r.link ? '，裡面有時間和會議連結。' : '。會議連結我會在諮詢前寄給你。') : '。') + '沒看到的話，先找一下垃圾信件。';
     root.innerHTML = '<div class="gf-c-done" tabindex="-1">' +
       '<p class="gf-c-tag">' + (booked ? '約好了' : '收到了') + '</p>' +
       '<h2>' + (booked ? when + ' 見' : '我會主動聯絡你') + '</h2>' +
       '<p>' + mail + '</p>' +
-      '<div class="gf-c-line"><h3>最後一步：回 LINE 跟我說一聲</h3><p>' + (booked ? '臨時要改時間，或想先傳資料給我看，用 LINE 最快。' : '用 LINE 約時間最快。') + '把這句話傳給我，我就知道是你：</p>' +
-      '<p class="gf-c-msg">' + esc(msg) + '</p>' +
-      '<a class="gf-c-submit" href="' + esc(line) + '" target="_blank" rel="noopener">打開 LINE</a>' +
-      (phone ? '<p class="gf-c-note">沒有反應的話，點這裡<a href="' + LINE_ADD + '" target="_blank" rel="noopener">打開 LINE</a>。</p>' : '') +
-      '</div>' + (DEMO ? '<p class="gf-c-note">這是本機預覽，沒有真的約時間，也沒有寄信。</p>' : '') + '</div>';
+      (failed ? '' : (booked ? '<p>臨時要改時間，在 LINE 跟我說就好。</p>' : '') + '<p>這樣就完成了，可以關掉這個頁面。</p>') +
+      (DEMO ? '<p class="gf-c-note">這是本機預覽，沒有真的約時間，也沒有寄信。</p>' : '') + '</div>';
     var box = $('.gf-c-done'); box.focus({ preventScroll: true });
     var y = root.getBoundingClientRect().top + window.scrollY - 110; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   }
