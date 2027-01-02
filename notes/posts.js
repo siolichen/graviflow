@@ -12,6 +12,21 @@
 */
 window.GF_POSTS = [
   {
+    slug: 'craft-teacher-business-course',
+    title: '手作老師開創業課，為什麼比體驗課難招生？先調整定位，再用網站建立信任',
+    seoTitle: '手作創業課為什麼難招生？手作老師的定位與網站怎麼做｜引力流域設計',
+    desc: '體驗課大家都說好玩，手作創業課卻沒有人報名？用羊毛氈示範手作老師怎麼調整品牌定位，整理創業課網站建立信任要放的 5 樣東西，還有固定報名頁怎麼省下私訊時間。',
+    excerpt: '體驗課大家都說好玩，創業課貼文發出去，愛心很多，報名表卻是空的。問題可能不在作品，也不在學費。先看看別人聽不聽得懂你在教什麼。',
+    date: '2027-01-02',
+    category: '網站策略',
+    industry: ['craft'],
+    keywords: '手作創業, 手作老師, 課程招生, 品牌定位, 課程網站',
+    cover: 'assets/notes/craft-teacher-business-course/cover.webp',
+    ogImage: 'assets/notes/craft-teacher-business-course/cover.jpg',
+    minutes: 7,
+    related: { kicker: '延伸閱讀', label: '閱讀這一篇', title: '網站定位怎麼做？', text: '同一個服務，說給不同的人聽，寫法就不一樣。看看怎麼先找出現在就可能來詢問的客人。', href: 'notes/website-positioning-target-audience' }
+  },
+  {
     slug: 'spiritual-teacher-website',
     title: '身心靈老師的網站要放什麼？服務很抽象，也能讓人看懂',
     seoTitle: '身心靈老師的網站要放什麼？6 個內容讓人看懂你｜引力流域設計',
@@ -72,5 +87,5 @@ window.GF_POSTS = [
   }
 ];
 
-/* 列表頁的行業按鈕（跟案例頁同一組名稱）；沒有文章的行業不會顯示。直接打開某一類：/notes#mind */
-window.GF_NOTE_CATS = [['edu', '教育職涯'], ['mind', '身心靈'], ['fit', '健康健身'], ['biz', '商業法律'], ['design', '設計'], ['life', '生活服務']];
+/* 列表頁的行業按鈕（跟案例頁同一組名稱，另外多一個手作）；沒有文章的行業不會顯示。直接打開某一類：/notes#mind */
+window.GF_NOTE_CATS = [['edu', '教育職涯'], ['mind', '身心靈'], ['craft', '手作'], ['fit', '健康健身'], ['biz', '商業法律'], ['design', '設計'], ['life', '生活服務']];
