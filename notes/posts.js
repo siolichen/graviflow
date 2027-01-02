@@ -12,6 +12,21 @@
 */
 window.GF_POSTS = [
   {
+    slug: 'freelance-coach-small-group',
+    title: '自由教練的時段排滿了，下一步怎麼走？',
+    seoTitle: '自由教練時段滿了怎麼辦？小班課的定位、招生與網站｜引力流域設計',
+    desc: '自由教練一對一排滿了，想開小班卻招不滿？用想爬第一座百岳、打羽球十年、六十歲想自己旅行的人三個例子，示範小班怎麼定位，再用網頁回答「顧得到我嗎」。',
+    excerpt: '一對一的時段都排滿了，想開六個人的小班，原本的學員卻擔心：「這樣還顧得到我嗎？」小班要招得穩，先讓人看到這一班是為了什麼事開的。',
+    date: '2027-01-02',
+    category: '網站策略',
+    industry: ['fit'],
+    keywords: '自由教練, 健身教練, 小班課, 課程招生, 品牌定位',
+    cover: 'assets/notes/freelance-coach-small-group/cover.webp',
+    ogImage: 'assets/notes/freelance-coach-small-group/cover.jpg',
+    minutes: 4,
+    related: { kicker: '延伸閱讀', label: '閱讀這一篇', title: '瑜珈老師如何推出進階課程？', text: '平常的課穩了，想開師資班或一日研習。看看怎麼用同一個定位，把三種課接在一起。', href: 'notes/yoga-teacher-advanced-course' }
+  },
+  {
     slug: 'yoga-teacher-advanced-course',
     title: '瑜珈老師如何穩定地招生，並推出叫好叫座的進階課程？',
     seoTitle: '瑜珈老師如何穩定招生？師資班、一日研習的定位與網站｜引力流域設計',
