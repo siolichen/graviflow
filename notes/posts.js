@@ -13,20 +13,19 @@
 */
 window.GF_POSTS = [
   {
-    slug: 'one-page-or-brand-website',
-    title: '一頁式網站和形象網站怎麼選？先看客人要做幾個決定',
-    seoTitle: '一頁式網站和形象網站怎麼選？差別、內容與適合的人｜引力流域設計',
-    desc: '一頁式網站像一封信，形象網站像一間工作室。用四個問題看你的課程或服務適合哪一種，再看兩種網站各要放什麼，還有什麼時候可以先不用做網站。',
-    excerpt: '有人說一頁就夠了，有人說要做就做完整一點。先別管要做幾頁，看看客人讀完以後，要做一個決定，還是好幾個決定。',
+    slug: 'yoga-teacher-advanced-course',
+    title: '瑜珈老師如何穩定地招生，並推出叫好叫座的進階課程？',
+    seoTitle: '瑜珈老師如何穩定招生？師資班、一日研習的定位與網站｜引力流域設計',
+    desc: '瑜珈老師想開師資班或一日研習，第一期額滿，第二期卻慢下來？用產後媽媽、受過腰傷、夜跑的人三個例子，示範怎麼找定位、安排課程，再用網頁增加信任。',
+    excerpt: '第一期師資班，老學生很捧場，很快就額滿。第二期的貼文發出去，報名卻慢了下來。想招得穩，先看看別人知不知道你最會幫哪一種人。',
     date: '2027-01-02',
     category: '網站策略',
-    industry: ['edu', 'mind', 'craft', 'fit'],
-    notFirst: true,
-    keywords: '一頁式網站, 形象網站, 形象網站設計, 個人網站, 課程網站',
-    cover: 'assets/notes/one-page-or-brand-website/cover.webp',
-    ogImage: 'assets/notes/one-page-or-brand-website/cover.jpg',
-    minutes: 5,
-    related: { kicker: '延伸閱讀', label: '閱讀這一篇', title: '網站定位怎麼做？', text: '選好要做哪一種以後，再來想想：這個網站，要先寫給誰看？', href: 'notes/website-positioning-target-audience' }
+    industry: ['fit'],
+    keywords: '瑜珈老師, 瑜珈招生, 瑜珈師資班, 瑜珈研習, 品牌定位',
+    cover: 'assets/notes/yoga-teacher-advanced-course/cover.webp',
+    ogImage: 'assets/notes/yoga-teacher-advanced-course/cover.jpg',
+    minutes: 4,
+    related: { kicker: '延伸閱讀', label: '閱讀這一篇', title: '網站定位怎麼做？', text: '同一個服務，說給不同的人聽，寫法就不一樣。看看怎麼先找出現在就可能來詢問的客人。', href: 'notes/website-positioning-target-audience' }
   },
   {
     slug: 'freelance-coach-small-group',
@@ -42,21 +41,6 @@ window.GF_POSTS = [
     ogImage: 'assets/notes/freelance-coach-small-group/cover.jpg',
     minutes: 4,
     related: { kicker: '延伸閱讀', label: '閱讀這一篇', title: '瑜珈老師如何推出進階課程？', text: '平常的課穩了，想開師資班或一日研習。看看怎麼用同一個定位，把三種課接在一起。', href: 'notes/yoga-teacher-advanced-course' }
-  },
-  {
-    slug: 'yoga-teacher-advanced-course',
-    title: '瑜珈老師如何穩定地招生，並推出叫好叫座的進階課程？',
-    seoTitle: '瑜珈老師如何穩定招生？師資班、一日研習的定位與網站｜引力流域設計',
-    desc: '瑜珈老師想開師資班或一日研習，第一期額滿，第二期卻慢下來？用產後媽媽、受過腰傷、夜跑的人三個例子，示範怎麼找定位、安排課程，再用網頁增加信任。',
-    excerpt: '第一期師資班，老學生很捧場，很快就額滿。第二期的貼文發出去，報名卻慢了下來。想招得穩，先看看別人知不知道你最會幫哪一種人。',
-    date: '2027-01-02',
-    category: '網站策略',
-    industry: ['fit'],
-    keywords: '瑜珈老師, 瑜珈招生, 瑜珈師資班, 瑜珈研習, 品牌定位',
-    cover: 'assets/notes/yoga-teacher-advanced-course/cover.webp',
-    ogImage: 'assets/notes/yoga-teacher-advanced-course/cover.jpg',
-    minutes: 4,
-    related: { kicker: '延伸閱讀', label: '閱讀這一篇', title: '網站定位怎麼做？', text: '同一個服務，說給不同的人聽，寫法就不一樣。看看怎麼先找出現在就可能來詢問的客人。', href: 'notes/website-positioning-target-audience' }
   },
   {
     slug: 'craft-teacher-business-course',
@@ -101,6 +85,22 @@ window.GF_POSTS = [
     cover: 'assets/notes/spiritual-service-pricing/cover.webp',
     ogImage: 'assets/notes/spiritual-service-pricing/cover.jpg',
     minutes: 7
+  },
+  {
+    slug: 'one-page-or-brand-website',
+    title: '一頁式網站和形象網站怎麼選？先看客人要做幾個決定',
+    seoTitle: '一頁式網站和形象網站怎麼選？差別、內容與適合的人｜引力流域設計',
+    desc: '一頁式網站像一封信，形象網站像一間工作室。用四個問題看你的課程或服務適合哪一種，再看兩種網站各要放什麼，還有什麼時候可以先不用做網站。',
+    excerpt: '有人說一頁就夠了，有人說要做就做完整一點。先別管要做幾頁，看看客人讀完以後，要做一個決定，還是好幾個決定。',
+    date: '2027-01-02',
+    category: '網站策略',
+    industry: ['edu', 'mind', 'craft', 'fit'],
+    notFirst: true,
+    keywords: '一頁式網站, 形象網站, 形象網站設計, 個人網站, 課程網站',
+    cover: 'assets/notes/one-page-or-brand-website/cover.webp',
+    ogImage: 'assets/notes/one-page-or-brand-website/cover.jpg',
+    minutes: 5,
+    related: { kicker: '延伸閱讀', label: '閱讀這一篇', title: '網站定位怎麼做？', text: '選好要做哪一種以後，再來想想：這個網站，要先寫給誰看？', href: 'notes/website-positioning-target-audience' }
   },
   {
     slug: 'personal-brand-website-lead-generation',
