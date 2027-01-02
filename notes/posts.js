@@ -43,17 +43,17 @@ window.GF_POSTS = [
   },
   {
     slug: 'craft-teacher-business-course',
-    title: '手作老師開創業課，為什麼比體驗課難招生？先調整定位，再用網站建立信任',
-    seoTitle: '手作創業課為什麼難招生？手作老師的定位與網站怎麼做｜引力流域設計',
-    desc: '體驗課大家都說好玩，手作創業課卻沒有人報名？用羊毛氈示範手作老師怎麼調整品牌定位，整理創業課網站建立信任要放的 5 樣東西，還有固定報名頁怎麼省下私訊時間。',
-    excerpt: '體驗課大家都說好玩，創業課貼文發出去，愛心很多，報名表卻是空的。問題可能不在作品，也不在學費。先看看別人聽不聽得懂你在教什麼。',
+    title: '手作老師的體驗課穩了，創業課怎麼開才招得到人？',
+    seoTitle: '手作創業課怎麼招生？手作老師的定位、課程安排與網站｜引力流域設計',
+    desc: '體驗課常常坐滿，手作創業課卻只有一兩個人報名？用羊毛氈、香氛蠟燭、手工皮件示範手作老師怎麼定位，把體驗課、接單班、帶課班接起來，再用網頁讓人相信自己做得到。',
+    excerpt: '體驗課常常坐滿，創業課貼文發出去，愛心很多，報名的人卻只有一兩個。想招得到人，先讓他看到，學完以後他能做什麼。',
     date: '2027-01-02',
     category: '網站策略',
     industry: ['craft'],
     keywords: '手作創業, 手作老師, 課程招生, 品牌定位, 課程網站',
     cover: 'assets/notes/craft-teacher-business-course/cover.webp',
     ogImage: 'assets/notes/craft-teacher-business-course/cover.jpg',
-    minutes: 7,
+    minutes: 4,
     related: { kicker: '延伸閱讀', label: '閱讀這一篇', title: '網站定位怎麼做？', text: '同一個服務，說給不同的人聽，寫法就不一樣。看看怎麼先找出現在就可能來詢問的客人。', href: 'notes/website-positioning-target-audience' }
   },
   {
