@@ -12,6 +12,21 @@
 */
 window.GF_POSTS = [
   {
+    slug: 'one-page-or-brand-website',
+    title: '一頁式網站和形象網站怎麼選？先看客人要做幾個決定',
+    seoTitle: '一頁式網站和形象網站怎麼選？差別、內容與適合的人｜引力流域設計',
+    desc: '一頁式網站像一封信，形象網站像一間工作室。用四個問題看你的課程或服務適合哪一種，再看兩種網站各要放什麼，還有什麼時候可以先不用做網站。',
+    excerpt: '有人說一頁就夠了，有人說要做就做完整一點。先別管要做幾頁，看看客人讀完以後，要做一個決定，還是好幾個決定。',
+    date: '2027-01-02',
+    category: '網站策略',
+    industry: ['edu', 'mind', 'craft', 'fit'],
+    keywords: '一頁式網站, 形象網站, 形象網站設計, 個人網站, 課程網站',
+    cover: 'assets/notes/one-page-or-brand-website/cover.webp',
+    ogImage: 'assets/notes/one-page-or-brand-website/cover.jpg',
+    minutes: 5,
+    related: { kicker: '延伸閱讀', label: '閱讀這一篇', title: '網站定位怎麼做？', text: '選好要做哪一種以後，再來想想：這個網站，要先寫給誰看？', href: 'notes/website-positioning-target-audience' }
+  },
+  {
     slug: 'freelance-coach-small-group',
     title: '自由教練的時段排滿了，下一步怎麼走？',
     seoTitle: '自由教練時段滿了怎麼辦？小班課的定位、招生與網站｜引力流域設計',
